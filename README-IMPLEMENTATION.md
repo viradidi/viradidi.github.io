@@ -7,14 +7,14 @@ Live site: https://viradidi.github.io/
 
 | URL | Purpose |
 |---|---|
-| `/` | Home: introduction, stats, four featured projects, tools, writing, and a link to the full catalogue |
+| `/` | Home: introduction, stats, five featured projects, tools, writing, and a link to the full catalogue |
 | `/projects/` | Engineering Projects catalogue: search, discipline filters, technology filters |
 | `/projects/atlasflow/` | Case study 1 |
 | `/projects/healthgrid/` | Case study 2 |
 | `/projects/uber-eats/` | Case study 3 |
 | `/projects/novacart/` | Case study 4 |
 | `/projects/flowbridge/` | Case study 5 |
-| `/projects/cfpb/` | Case study 6 |
+| `/projects/cfpb/` | Case study 6 |\n| `/projects/medibridge/` | Case study 7 |
 | `/about.html`, `/cv.html` | Background and CV |
 | `/blog.html` and `/post-*.html` | Blog index and three posts |
 | `/404.html` | Not-found page |
@@ -31,6 +31,7 @@ All internal links are root-absolute (`/projects/...`), which is correct for a u
 | NovaCart | Cloud and lakehouse; Warehouse and analytics | Completed, run in Azure Databricks | `1NOVACART-CASE-STUDY` | `assets/architecture/novacart-overview.svg`, `novacart-detailed.svg` |
 | FlowBridge | Warehouse and analytics; Data platform architecture | Completed, latest version rerun in Snowflake on 8 November 2026 | `FLOWBRIDGE-SNOWFLAKE-PROJECT` | `assets/architecture/flowbridge-technical-architecture.svg` |
 | CFPB | Warehouse and analytics; Cloud and lakehouse | Completed, Microsoft Fabric | `CFPB-Consumer-Complaint-Analytics` | `assets/architecture/cfpb-consumer-complaint-analytics.webp` |
+| MediBridge | Microsoft Fabric and BI; Healthcare data engineering; Data quality | Completed development implementation, verified in Fabric trial on 23 December 2026 | Portfolio handover in `viradidi.github.io/projects/medibridge/`; source-code export still outstanding | `assets/architecture/medibridge-fabric.svg` |
 
 A project can appear under several disciplines. It still has one case-study page.
 
@@ -39,7 +40,7 @@ A project can appear under several disciplines. It still has one case-study page
 The diagrams are the original files from each project and are never redrawn. They live in `assets/architecture/`:
 
 - `atlasflow-architecture.svg`, `uber-eats-architecture.svg`, `novacart-overview.svg`, `novacart-detailed.svg`, `flowbridge-technical-architecture.svg`
-- `cfpb-consumer-complaint-analytics.webp` (copy it from the CFPB repository's `architecture/` folder)
+- `cfpb-consumer-complaint-analytics.webp` (copy it from the CFPB repository's `architecture/` folder), and `medibridge-fabric.svg`
 - `healthgrid-architecture-overview.png` (included)
 
 `assets/og-image.png` is the social-share image. `resume/Isaiah-Nyakundi-Data-Engineer-Resume.pdf` is the CV download.
@@ -64,3 +65,8 @@ A Content Security Policy meta tag on every page (own-site scripts, styles and i
 ## Verification boundaries stated on the case studies
 
 Each case study separates repository checks (static validation and unit tests) from execution in the cloud or local environment. Some Azure environments were decommissioned after a successful run to control cost, and the pages state this plainly.
+
+
+## MediBridge publication boundary
+
+MediBridge is a completed development/trial case study with a published architecture diagram and verified technical evidence. The Fabric notebook source files, pipeline JSON and Power BI report export were not available for this publication and are not claimed as committed source code. See `projects/medibridge/README.md`.
