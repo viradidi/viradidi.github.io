@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 680" role="img" aria-labelledby="title desc">
+<title id="title">MediBridge Microsoft Fabric data architecture</title>
+<desc id="desc">CMS hospital reference CSV lands in OneLake, moves through Bronze, Silver and Gold Delta layers, is validated by a quality gate, and is reported in Power BI. Fabric Data Factory orchestrates notebook execution.</desc>
+<defs><marker id="a" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto"><path d="M0 0 L12 6 L0 12Z" fill="#52616b"/></marker>
+<style>
+.h{font:700 27px Arial,sans-serif;fill:#1d1d1f}.k{font:600 18px Arial,sans-serif;fill:#1d1d1f}.p{font:16px Arial,sans-serif;fill:#424245}.s{font:14px Arial,sans-serif;fill:#6e6e73}
+.n{fill:#fff;stroke:#b7c2cc;stroke-width:2}.b{fill:#eaf3ff;stroke:#0071e3}.g{fill:#edf5ef;stroke:#426b50}.y{fill:#fff6df;stroke:#b58a2a}
+.l{stroke:#52616b;stroke-width:3;fill:none;marker-end:url(#a)}.d{stroke:#6e7d87;stroke-width:2.5;stroke-dasharray:8 7;fill:none;marker-end:url(#a)}
+</style></defs>
+<rect width="1600" height="680" fill="#fff"/>
+<text x="60" y="58" class="h">MediBridge · Microsoft Fabric hospital quality analytics</text>
+<text x="60" y="89" class="s">Public CMS hospital reference data · batch snapshot · OneLake / Delta Lake · Power BI</text>
+<rect x="55" y="205" width="220" height="165" rx="18" class="n"/>
+<text x="165" y="248" text-anchor="middle" class="k">CMS source</text><text x="165" y="282" text-anchor="middle" class="p">Hospital General</text><text x="165" y="306" text-anchor="middle" class="p">Information CSV</text><text x="165" y="341" text-anchor="middle" class="s">5,435 facilities</text>
+<rect x="325" y="205" width="220" height="165" rx="18" class="b"/>
+<text x="435" y="248" text-anchor="middle" class="k">OneLake landing</text><text x="435" y="282" text-anchor="middle" class="p">Files / bronze / CMS</text><text x="435" y="316" text-anchor="middle" class="p">Original CSV retained</text>
+<rect x="595" y="205" width="220" height="165" rx="18" class="b"/>
+<text x="705" y="248" text-anchor="middle" class="k">Bronze Delta</text><text x="705" y="282" text-anchor="middle" class="p">bronze_cms_hospitals</text><text x="705" y="316" text-anchor="middle" class="p">5,435 rows · 41 cols</text>
+<rect x="865" y="205" width="220" height="165" rx="18" class="g"/>
+<text x="975" y="248" text-anchor="middle" class="k">Silver Delta</text><text x="975" y="282" text-anchor="middle" class="p">silver_cms_hospitals</text><text x="975" y="316" text-anchor="middle" class="p">5,435 rows · 43 cols</text>
+<rect x="1135" y="185" width="400" height="205" rx="18" class="y"/>
+<text x="1335" y="230" text-anchor="middle" class="k">Gold analytical model</text><text x="1335" y="270" text-anchor="middle" class="p">gold_dim_hospital · 5,435</text><text x="1335" y="302" text-anchor="middle" class="p">gold_fact_hospital_quality · 5,435</text><text x="1335" y="334" text-anchor="middle" class="p">gold_agg_hospital_state · 56</text><text x="1335" y="365" text-anchor="middle" class="s">Hospital and geography analytics</text>
+<path d="M275 288H315" class="l"/><path d="M545 288H585" class="l"/><path d="M815 288H855" class="l"/><path d="M1085 288H1125" class="l"/>
+<rect x="350" y="465" width="390" height="130" rx="18" class="n"/>
+<text x="545" y="502" text-anchor="middle" class="k">Fabric Data Factory</text><text x="545" y="535" text-anchor="middle" class="p">Pipeline and notebook activities</text><text x="545" y="565" text-anchor="middle" class="s">Dependencies · run history · execution</text>
+<path d="M545 455V420H705V380" class="d"/><path d="M545 420H975V380" class="d"/>
+<rect x="840" y="465" width="300" height="130" rx="18" class="g"/>
+<text x="990" y="502" text-anchor="middle" class="k">Gold quality gate</text><text x="990" y="535" text-anchor="middle" class="p">GQ-001 through GQ-006</text><text x="990" y="565" text-anchor="middle" class="s">Six persisted PASS audit rows</text>
+<path d="M990 455V420H1335V400" class="d"/>
+<rect x="1225" y="465" width="310" height="130" rx="18" class="b"/>
+<text x="1380" y="502" text-anchor="middle" class="k">Power BI report</text><text x="1380" y="535" text-anchor="middle" class="p">Hospital quality analytics</text><text x="1380" y="565" text-anchor="middle" class="s">Ratings · availability · geography</text>
+<path d="M1380 455V420H1480V400" class="l"/>
+</svg>
