@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#ffffff">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<title>MediBridge | Isaiah Nyakundi</title>
+<meta name="description" content="MediBridge: a Microsoft Fabric healthcare reference-data platform using CMS hospital data, Bronze-Silver-Gold Delta layers, a persisted quality gate and Power BI reporting.">
+<link rel="canonical" href="https://viradidi.github.io/projects/medibridge/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%232b3a2f'/%3E%3Ctext x='16' y='22' font-size='15' font-family='Arial' font-weight='700' text-anchor='middle' fill='white'%3EIN%3C/text%3E%3C/svg%3E">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Isaiah Nyakundi">
+<meta property="og:title" content="MediBridge | Isaiah Nyakundi">
+<meta property="og:description" content="Microsoft Fabric healthcare reference-data platform: CMS source, Delta medallion layers, quality gates and Power BI reporting.">
+<meta property="og:url" content="https://viradidi.github.io/projects/medibridge/">
+<meta property="og:image" content="https://viradidi.github.io/assets/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://viradidi.github.io/assets/og-image.png">
+<link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site"><div class="wrap"><a class="brand" href="/">Isaiah Nyakundi</a><button type="button" class="nav-toggle" aria-expanded="false" aria-controls="site-nav">Menu</button><nav aria-label="Main" id="site-nav"><ul><li><a href="/">Home</a></li><li><a href="/about.html">About</a></li><li><a href="/projects/" aria-current="page">Projects</a></li><li><a href="/blog.html">Blog</a></li><li><a href="/cv.html">CV</a></li></ul></nav></div></header>
+<main id="main"><div class="wrap"><article class="detail">
+<a class="back" href="/projects/">&larr; All projects</a>
+<h1>MediBridge: Hospital Quality Analytics on Microsoft Fabric</h1>
+<p class="meta">Healthcare data engineering · Microsoft Fabric · Completed 23 December 2026</p>
+<p>MediBridge takes a public hospital reference dataset through Bronze, Silver and Gold Delta layers, validates the analytical outputs and makes hospital-quality measures available for business reporting.</p>
+<p class="note"><strong>Implementation boundary:</strong> This is a completed development/trial implementation, not a live hospital integration or production service with an SLA. The source is public US CMS hospital reference data and contains no patient-level clinical records.</p>
+
+<section><h2>Business problem</h2>
+<p>Hospital quality information is useful only when identifiers, measurement availability, transformation rules and aggregate results are trustworthy. The engineering objective was to turn a public CMS hospital snapshot into consistent, queryable datasets and a Power BI view while preserving the distinction between an observed measurement and a value the source reports as unavailable.</p></section>
+
+<section><h2>Architecture</h2>
+<figure class="frame"><a href="/assets/architecture/medibridge-fabric.svg" target="_blank" rel="noopener noreferrer"><img class="wide" src="/assets/architecture/medibridge-fabric.svg" alt="MediBridge architecture: CMS CSV lands in OneLake, passes through Bronze, Silver and Gold Delta layers, is validated by a quality gate, and is served through Power BI."></a><figcaption>Microsoft Fabric lakehouse and reporting flow for the verified development implementation.</figcaption></figure>
+<p>Fabric workspace: <code>MediBridge-Dev</code>. Lakehouse: <code>MediBridgeLH</code>. The source CSV is retained in the OneLake Files landing area. PySpark notebooks write managed Delta tables, while Fabric Data Factory pipeline and notebook activities execute the processing workflow.</p></section>
+
+<section><h2>Source and data scope</h2>
+<ul>
+<li><strong>Provider:</strong> Centers for Medicare &amp; Medicaid Services (CMS), United States.</li>
+<li><strong>Dataset:</strong> Hospital General Information.</li>
+<li><strong>Observed snapshot:</strong> 5,435 hospital/facility records and 38 source columns.</li>
+<li><strong>Grain:</strong> One record per facility in the observed snapshot.</li>
+<li><strong>Scope:</strong> Facility reference and hospital-quality measures, not patient-level encounters or clinical records.</li>
+</ul>
+<p>This is a public reference-data engineering exercise. It must not be described as a Kenyan hospital registry or live operational hospital data.</p></section>
+
+<section><h2>Medallion implementation</h2>
+<h3>Bronze — preserve the source</h3>
+<p><code>dbo.bronze_cms_hospitals</code> contains 5,435 rows. The original 38 source columns are retained with three technical metadata columns — <code>source_system</code>, <code>source_file_name</code> and <code>ingestion_timestamp</code> — for 41 columns total. Facility identifiers remain strings.</p>
+<h3>Silver — standardize and interpret</h3>
+<p><code>dbo.silver_cms_hospitals</code> contains 5,435 rows and 43 columns. Rating values are converted to the intended numeric representation while availability is carried in an explicit status rather than converting unavailable measurements to zero. The verified overall-rating distribution is 3,166 AVAILABLE and 2,269 NOT_AVAILABLE, with zero invalid status values in the checked snapshot.</p>
+<p>CMS footnote mapping used 32 official reference entries for 10,285 hospital-footnote events, with zero unmapped events in the verified result.</p>
+<h3>Gold — publish analytical products</h3>
+<ul>
+<li><code>dbo.gold_dim_hospital</code>: 5,435 rows, 15 columns; one row per hospital.</li>
+<li><code>dbo.gold_fact_hospital_quality</code>: 5,435 rows, 39 columns; one current-snapshot row per hospital with quality measures and status attributes.</li>
+<li><code>dbo.gold_agg_hospital_state</code>: 56 rows, 11 columns; geographical roll-ups for US states, Washington, DC and territories/insular areas.</li>
+</ul>
+<p>Fact and dimension keys were fully matched, and geographical outputs reconciled to underlying hospital counts and rating counts.</p></section>
+
+<section><h2>Quality engineering and audit</h2>
+<p>The Silver workflow included five CMS checks (DC-001 through DC-005), including facility identifier validation, duplicate detection, rating/measure validation and footnote mapping. The Gold validation framework added six rules:</p>
+<ul>
+<li>GQ-001 — dimension facility ID uniqueness.</li>
+<li>GQ-002 — fact facility ID uniqueness.</li>
+<li>GQ-003 — fact-to-dimension referential integrity.</li>
+<li>GQ-004 — Gold facility ID completeness.</li>
+<li>GQ-005 — metric status classification.</li>
+<li>GQ-006 — geographical aggregate reconciliation.</li>
+</ul>
+<p>All six Gold rules were persisted as PASS in <code>dbo.dq_gold_quality_gate</code>. The gate was exercised with controlled blocking, warning and duplicate-key scenarios using temporary test data, preserving persisted Gold tables.</p></section>
+
+<section><h2>Business reporting</h2>
+<p>A Power BI hospital-quality report was built from the Gold analytical model. The outputs support facility-level quality comparison, geographical comparison, hospital counts, rating distributions and explicit measurement-availability analysis. Rating availability is separated from the numeric rating so unavailable source values are not misrepresented as zero.</p></section>
+
+<section><h2>Operational lessons and trade-offs</h2>
+<ul>
+<li>Fabric trial capacity intermittently returned HTTP 430 throttling responses. The practical recovery was to reduce concurrent Spark activity, isolate the required run and retry. A capacity response should not automatically be diagnosed as a data defect.</li>
+<li>Pipeline and notebook execution history was inspected, and successful runs were followed by persisted-table and quality validation.</li>
+<li>Monitoring was inspected during closeout. Automated email/Teams notification delivery was intentionally deferred.</li>
+<li>The pipeline is a controlled snapshot workflow. Historical snapshots, CDC and production-grade incremental ingestion were not implemented.</li>
+</ul></section>
+
+<section><h2>Project closeout and deployment boundary</h2>
+<p>MediBridge was closed as completed on 23 December 2026. The orchestration work that had been proposed for a later programme day was already completed during Day 8 and was not repeated. The deferred notification item does not keep the project open.</p>
+<p>This GitHub publication contains the portfolio case study, architecture diagram and verified technical evidence documents. The Fabric notebook source files, pipeline JSON exports and Power BI report export were not available to include in this publication; they are not represented as committed source code. The implementation is not presented as a continuously running production platform.</p></section>
+
+<section><h2>Technical handover</h2>
+<ul class="doc-links">
+<li><a href="https://github.com/viradidi/viradidi.github.io/tree/main/projects/medibridge" target="_blank" rel="noopener noreferrer">MediBridge GitHub handover folder &#8599;</a></li>
+<li><a href="https://github.com/viradidi/viradidi.github.io/blob/main/projects/medibridge/README.md" target="_blank" rel="noopener noreferrer">Project README and evidence index &#8599;</a></li>
+<li><a href="https://github.com/viradidi/viradidi.github.io/blob/main/projects/medibridge/evidence/final_closeout.md" target="_blank" rel="noopener noreferrer">Final closeout &#8599;</a></li>
+<li><a href="https://github.com/viradidi/viradidi.github.io/blob/main/projects/medibridge/evidence/fabric_bronze_ingestion.md" target="_blank" rel="noopener noreferrer">Bronze ingestion runbook &#8599;</a></li>
+<li><a href="https://github.com/viradidi/viradidi.github.io/blob/main/projects/medibridge/evidence/fabric_gold_layer_modeling.md" target="_blank" rel="noopener noreferrer">Gold modelling and reconciliation evidence &#8599;</a></li>
+<li><a href="https://github.com/viradidi/viradidi.github.io/blob/main/projects/medibridge/evidence/fabric_gold_quality_gate.md" target="_blank" rel="noopener noreferrer">Gold quality-gate evidence &#8599;</a></li>
+</ul></section>
+<nav class="case-pager" aria-label="Project navigation"><a class="case-pager-link" href="/projects/"><span class="case-pager-label">&larr; Project catalogue</span><span class="case-pager-title">All engineering projects</span></a></nav>
+</article></div></main>
+<footer class="foot"><div class="wrap"><div class="cols"><div><b>Isaiah Nyakundi</b><p>Data Engineer</p></div>
+<nav aria-label="Footer"><div><h4>Site</h4><a href="/projects/">Projects</a><a href="/blog.html">Blog</a><a href="/about.html">About</a><a href="/cv.html">CV</a></div>
+<div><h4>Connect</h4><a href="https://github.com/viradidi" target="_blank" rel="noopener noreferrer">GitHub<span class="vh"> (opens in a new tab)</span></a><a href="https://www.linkedin.com/in/isaiah-nyakundi-2b58812b4" target="_blank" rel="noopener noreferrer">LinkedIn<span class="vh"> (opens in a new tab)</span></a><a href="mailto:isaiahnyakundi87@gmail.com">Email</a></div></nav></div>
+<p class="copy">&copy; 2026 Isaiah Nyakundi</p></div></footer>
+<script src="/js/main.js" defer></script>
+</body>
+</html>
