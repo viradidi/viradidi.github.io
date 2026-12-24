@@ -64,7 +64,7 @@ This is a completed development/trial implementation, not a production service w
 
 ## GitHub publication boundary
 
-This folder publishes the **portfolio case study, architecture diagram and verified technical evidence**. The Fabric notebook source files, pipeline JSON exports and Power BI PBIX/report export were not present in the files available for this publication. They are therefore not represented as committed application source code. Exporting those artifacts is the remaining repository-packaging step before a dedicated MediBridge source-code repository can be called complete.
+This folder currently publishes the **portfolio case study, architecture diagram and verified technical evidence**. The implementation assets also exist in the Fabric workspace: `nb_medi_bridge_bronze_ingestion`, `nb_mediabridge_cms_data_quality`, `nb_mediabridge_gold_quality_gate`, and the Data Factory pipeline `pl_mediabridge_bronze_ingestion`. Their exported notebook files and pipeline definition JSON have not yet been added to this GitHub folder. Exporting and committing those existing assets, together with the available Power BI report export, is the remaining repository-packaging step; it is not additional project development.
 
 ## Data privacy
 
