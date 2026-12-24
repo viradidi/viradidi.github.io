@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://viradidi.github.io/</loc>
-    <lastmod>2026-11-12</lastmod>
+    <lastmod>2026-12-24</lastmod>
   </url>
   <url>
     <loc>https://viradidi.github.io/about.html</loc>
@@ -10,7 +10,7 @@
   </url>
   <url>
     <loc>https://viradidi.github.io/projects/</loc>
-    <lastmod>2026-11-12</lastmod>
+    <lastmod>2026-12-24</lastmod>
   </url>
   <url>
     <loc>https://viradidi.github.io/projects/atlasflow/</loc>
@@ -35,6 +35,10 @@
   <url>
     <loc>https://viradidi.github.io/projects/cfpb/</loc>
     <lastmod>2026-11-12</lastmod>
+  </url>
+  <url>
+    <loc>https://viradidi.github.io/projects/medibridge/</loc>
+    <lastmod>2026-12-24</lastmod>
   </url>
   <url>
     <loc>https://viradidi.github.io/blog.html</loc>
