@@ -6,7 +6,7 @@ A plain static site: HTML, one stylesheet and a small script for the project fil
 
 ## Pages
 
-`/` home, `/projects/` catalogue, `/projects/<name>/` six case studies, `/about.html`, `/blog.html` with three posts, `/cv.html`, `/404.html`. See `README-IMPLEMENTATION.md`.
+`/` home, `/projects/` catalogue, `/projects/<name>/` seven case studies, `/about.html`, `/blog.html` with three posts, `/cv.html`, `/404.html`. See `README-IMPLEMENTATION.md`.
 
 ## Folders
 
@@ -59,3 +59,8 @@ To use the originals, run `tools/install-original-diagrams.sh` (needs network), 
 
 - CFPB is labelled Completed, per the project owner. The case study states that deployment is manual DEV-to-PROD promotion, not Git-triggered CI/CD. The repo README still has a placeholder for the exact Kaggle dataset URL.
 - AtlasFlow's case study mentions Prometheus, Grafana, Kafka UI and the Flink dashboard. Confirm against the repo.
+
+
+## MediBridge handover
+
+The [MediBridge case study](https://viradidi.github.io/projects/medibridge/) is published with its architecture diagram and verified implementation evidence under `projects/medibridge/`. This is a portfolio handover, not a claim that Fabric notebooks, pipeline JSON or a Power BI PBIX export are committed as source code; those environment artifacts still need to be exported.
