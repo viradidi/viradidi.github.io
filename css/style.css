@@ -370,3 +370,32 @@ a{color:var(--accent);transition:color .2s ease}a:hover{color:var(--accent-hover
 .blog-scope-note p{color:var(--soft);font-size:.9rem;line-height:1.55;margin:.4rem 0 0}
 .blog-card-meta{flex-wrap:wrap}
 @media(max-width:720px){.post-header{margin-bottom:2rem}.post-header h1{font-size:2.15rem}.post-body{padding-top:2rem}.post-toc ol{columns:1}.post-body pre{padding:.9rem}.post-body pre code{font-size:.76rem}.post-nav{flex-direction:column}.post-nav-link{max-width:100%}.post-nav-next{margin-left:0;text-align:left}}
+
+
+/* ---------- grouped projects catalogue, inspired by a compact engineering portfolio index ---------- */
+.catalog-grid{display:block}
+.catalog-groups{margin-top:1.75rem}
+.catalog-group{margin:2.5rem 0 0}
+.catalog-group>h2{font-size:1.3rem;font-weight:650;letter-spacing:-.025em;margin:0 0 .35rem;padding-bottom:.75rem;border-bottom:1px solid var(--line)}
+.catalog-group .catalog-grid{display:block}
+.project-card{display:block;background:transparent;border:0;border-bottom:1px solid var(--line);border-radius:0;overflow:visible}
+.project-card-body{display:block;padding:1.25rem 0 1.35rem}
+.project-card-cats{font-size:.7rem!important;letter-spacing:.065em;text-transform:uppercase;color:var(--muted)!important;margin:0 0 .35rem!important}
+.project-card-body h2{font-size:1.12rem;line-height:1.25;letter-spacing:-.02em;margin:0 0 .45rem}
+.project-card-body h2 a{color:var(--text)}
+.project-card-body h2 a:hover{color:var(--blue)}
+.project-card-body>p:not(.project-card-cats):not(.status):not(.project-card-links){font-size:.91rem;line-height:1.55;color:var(--soft);max-width:760px;margin:0 0 .8rem}
+.project-card-body .status{font-size:.79rem!important;color:var(--muted)!important;margin:.3rem 0 .65rem!important}
+.project-card-body .tags{display:flex;flex-wrap:wrap;gap:.35rem;margin:.65rem 0 .4rem}
+.project-card-body .tags li{background:var(--card);border:1px solid rgba(0,0,0,.035);color:var(--muted);font-size:.73rem;padding:.22em .65em;border-radius:980px}
+.project-card-links{display:flex;flex-wrap:wrap;gap:1.2rem;margin:.25rem 0 0!important;padding:0!important}
+.project-card-links a{font-size:.84rem;font-weight:600;color:var(--blue)}
+.project-card-links a:hover{text-decoration:underline}
+.project-card[hidden]{display:none!important}
+@media(max-width:720px){
+  .cat-hero{margin-bottom:2rem}
+  .catalog-group{margin-top:2rem}
+  .catalog-group>h2{font-size:1.18rem}
+  .project-card-body{padding:1.1rem 0 1.2rem}
+  .project-card-links{gap:.9rem}
+}
