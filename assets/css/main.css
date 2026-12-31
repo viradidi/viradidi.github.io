@@ -1420,3 +1420,7 @@ main.container.has-page-hero {
   .cv-entry ul { margin-bottom: 0.25em; }
   .cv-entry ul li { margin-bottom: 0.15em; }
 }
+
+/* Respect the hidden attribute, which the card and filter display rules would otherwise override */
+[hidden] { display: none !important; }
+.filter-search { min-width: 16rem; padding: 0.5rem 0.9rem; border: 1px solid var(--border); border-radius: 999px; background: var(--bg); color: var(--text); font: inherit; }
