@@ -1,0 +1,66 @@
+/* Theme tokens, copied from the Technical Manual palette (ivory, ink, petrol blue).
+   Edit these values to change the palette; main.css reads them. */
+:root {
+  --text: #23282b;
+  --text-secondary: #444c50;
+  --text-light: #767f80;
+  --text-bright: #23282b;
+  --text-soft: #444c50;
+  --accent: #174c68;
+  --accent-hover: #11394e;
+  --border: #80898a;
+  --bg: #f3f1e9;
+  --bg-subtle: #ebe8df;
+  --bg-muted: #e7e4da;
+
+  --dark-bg: #e7e4da;
+  --dark-border: #80898a;
+  --dark-overlay-faint: rgba(35, 40, 43, 0.02);
+  --dark-overlay-subtle: rgba(35, 40, 43, 0.04);
+  --dark-overlay-light: rgba(35, 40, 43, 0.06);
+  --dark-overlay-medium: rgba(35, 40, 43, 0.08);
+
+  --selection-bg: #ecc28a;
+  --radius: 12px;
+
+  --shadow-sm: 0 1px 3px rgba(35, 40, 43, 0.05);
+  --shadow-md: 0 4px 12px rgba(35, 40, 43, 0.07);
+  --shadow-lg: 0 8px 24px rgba(35, 40, 43, 0.09);
+  --shadow-glow: 0 4px 12px rgba(35, 40, 43, 0.07);
+
+  --transition: 0.2s ease;
+  --transition-slow: 0.3s cubic-bezier(0.25, 0.1, 0.25, 1);
+
+  --gradient-start: #174c68;
+  --gradient-mid: #174c68;
+  --gradient-end: #174c68;
+  --gradient-accent: linear-gradient(135deg, var(--gradient-start), var(--gradient-mid), var(--gradient-end));
+  --gradient-accent-horizontal: linear-gradient(90deg, var(--gradient-start), var(--gradient-mid), var(--gradient-end));
+
+  --hero-bg-deep: #e7e4da;
+  --hero-glow-primary: rgba(23, 76, 104, 0.04);
+  --hero-glow-secondary: rgba(23, 76, 104, 0.02);
+  --hero-label-color: #174c68;
+  --hero-name-color: #23282b;
+  --hero-stat-color: #23282b;
+  --hero-primary-link-border: #80898a;
+
+  --accent-tint: #dce6e7;
+  --accent-tint-strong: #d0deda;
+  --accent-border: #a6bfbe;
+  --accent-glow-sm: 0 0 0 transparent;
+  --accent-glow-md: 0 0 0 transparent;
+  --contact-primary-bg: #e3ecec;
+
+  --cat-streaming: #752f40;
+  --cat-batch: #743c24;
+  --cat-lakehouse: #315540;
+  --cat-quality: #633e69;
+  --cat-devops: #174c68;
+
+  --cat-streaming-glow: 0 2px 8px rgba(117, 47, 64, 0.12);
+  --cat-batch-glow: 0 2px 8px rgba(116, 60, 36, 0.12);
+  --cat-lakehouse-glow: 0 2px 8px rgba(49, 85, 64, 0.12);
+  --cat-quality-glow: 0 2px 8px rgba(99, 62, 105, 0.12);
+  --cat-devops-glow: 0 2px 8px rgba(23, 76, 104, 0.12);
+}

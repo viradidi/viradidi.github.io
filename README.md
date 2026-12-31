@@ -64,3 +64,7 @@ To use the originals, run `tools/install-original-diagrams.sh` (needs network), 
 ## MediBridge handover
 
 The [MediBridge case study](https://viradidi.github.io/projects/medibridge/) is published with its architecture diagram and verified implementation evidence under `projects/medibridge/`. This is a portfolio handover, not a claim that Fabric notebooks, pipeline JSON or a Power BI PBIX export are committed as source code; those environment artifacts still need to be exported.
+
+## Design credit
+
+The layout and visual design follow the portfolio site of Michael Barley (https://github.com/michaelbarley/michaelbarley.github.io), used as the class reference. Content, projects and writing are my own.
