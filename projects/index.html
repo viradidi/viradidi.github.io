@@ -3,152 +3,151 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Projects | Isaiah Nyakundi</title>
 <meta name="color-scheme" content="light">
-<meta name="theme-color" content="#ffffff">
+<meta name="theme-color" content="#f3f1e9">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'">
-<title>Engineering Projects | Isaiah Nyakundi</title>
-<meta name="description" content="Seven completed data engineering case studies across Azure cloud platforms, real-time streaming, Snowflake data warehousing and Microsoft Fabric analytics. Filter by technology and explore architecture, implementation and evidence.">
-<link rel="canonical" href="https://viradidi.github.io/projects/">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%232b3a2f'/%3E%3Ctext x='16' y='22' font-size='15' font-family='Arial' font-weight='700' text-anchor='middle' fill='white'%3EIN%3C/text%3E%3C/svg%3E">
-<meta property="og:type" content="website">
-<meta property="og:site_name" content="Isaiah Nyakundi">
-<meta property="og:title" content="Engineering Projects | Isaiah Nyakundi">
-<meta property="og:description" content="Seven completed data engineering case studies across Azure cloud platforms, real-time streaming, Snowflake data warehousing and Microsoft Fabric analytics.">
-<meta property="og:url" content="https://viradidi.github.io/projects/">
-<meta property="og:image" content="https://viradidi.github.io/assets/og-image.png">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Isaiah Nyakundi, Data Engineer | Cloud Engineer | Analytics Engineer">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://viradidi.github.io/assets/og-image.png">
-<meta name="twitter:image:alt" content="Isaiah Nyakundi, Data Engineer | Cloud Engineer | Analytics Engineer">
-<link rel="stylesheet" href="/css/style.css">
+<link rel="stylesheet" href="/assets/css/theme.css">
+<link rel="stylesheet" href="/assets/css/main.css">
 </head>
 <body>
-<a class="skip" href="#main">Skip to content</a>
-<header class="site"><div class="wrap"><a class="brand" href="/">Isaiah Nyakundi</a><button type="button" class="nav-toggle" aria-expanded="false" aria-controls="site-nav">Menu</button><nav aria-label="Main" id="site-nav"><ul><li><a href="/">Home</a></li><li><a href="/about.html">About</a></li><li><a href="/projects/" aria-current="page">Projects</a></li><li><a href="/blog.html">Blog</a></li><li><a href="/cv.html">CV</a></li></ul></nav></div></header>
-<main id="main">
-<div class="wrap">
-<header class="cat-hero">
-<h1 class="title">Projects</h1>
-<p class="lead">End-to-end data engineering projects built around practical operational and analytical problems.</p>
-<p class="cat-count"><strong>7</strong> completed projects across <strong>4</strong> engineering tracks</p>
-<p class="cat-scope">Each case study presents the business context, architecture, engineering choices, implementation details and available execution evidence.</p>
-</header>
-<div class="catalog-controls">
-<label class="vh" for="project-search">Search projects by name or technology</label>
-<input id="project-search" type="search" placeholder="Search projects or technologies" autocomplete="off">
-<div class="filter-row" role="group" aria-label="Filter by engineering discipline">
-<span class="filter-label">Discipline</span><div class="filter-chips">
-<button class="chip" type="button" data-group="cat" data-filter="all" aria-pressed="true">All</button>
-<button class="chip" type="button" data-group="cat" data-filter="cloud" aria-pressed="false">Cloud &amp; Lakehouse</button>
-<button class="chip" type="button" data-group="cat" data-filter="streaming" aria-pressed="false">Streaming &amp; Real-Time</button>
-<button class="chip" type="button" data-group="cat" data-filter="warehouse" aria-pressed="false">Warehouse &amp; Analytics</button>
-<button class="chip" type="button" data-group="cat" data-filter="fabric" aria-pressed="false">Microsoft Fabric &amp; BI</button>
-</div></div>
-<div class="filter-row" role="group" aria-label="Filter by technology">
-<span class="filter-label">Technology</span><div class="filter-chips">
-<button class="chip" type="button" data-group="tech" data-filter="all" aria-pressed="true">All technologies</button>
-<button class="chip" type="button" data-group="tech" data-filter="Azure Data Factory" aria-pressed="false">Azure Data Factory</button>
-<button class="chip" type="button" data-group="tech" data-filter="ADLS Gen2" aria-pressed="false">ADLS Gen2</button>
-<button class="chip" type="button" data-group="tech" data-filter="Azure Databricks" aria-pressed="false">Azure Databricks</button>
-<button class="chip" type="button" data-group="tech" data-filter="Azure SQL" aria-pressed="false">Azure SQL</button>
-<button class="chip" type="button" data-group="tech" data-filter="PySpark" aria-pressed="false">PySpark</button>
-<button class="chip" type="button" data-group="tech" data-filter="Delta Lake" aria-pressed="false">Delta Lake</button>
-<button class="chip" type="button" data-group="tech" data-filter="PostgreSQL" aria-pressed="false">PostgreSQL</button>
-<button class="chip" type="button" data-group="tech" data-filter="Debezium" aria-pressed="false">Debezium</button>
-<button class="chip" type="button" data-group="tech" data-filter="Apache Kafka" aria-pressed="false">Apache Kafka</button>
-<button class="chip" type="button" data-group="tech" data-filter="Apache Flink" aria-pressed="false">Apache Flink</button>
-<button class="chip" type="button" data-group="tech" data-filter="Apache Iceberg" aria-pressed="false">Apache Iceberg</button>
-<button class="chip" type="button" data-group="tech" data-filter="Snowflake" aria-pressed="false">Snowflake</button>
-<button class="chip" type="button" data-group="tech" data-filter="Snowpipe" aria-pressed="false">Snowpipe</button>
-<button class="chip" type="button" data-group="tech" data-filter="Microsoft Fabric" aria-pressed="false">Microsoft Fabric</button>
-<button class="chip" type="button" data-group="tech" data-filter="Power BI" aria-pressed="false">Power BI</button>
-<button class="chip" type="button" data-group="tech" data-filter="SQL" aria-pressed="false">SQL</button>
-<button class="chip" type="button" data-group="tech" data-filter="Streamlit" aria-pressed="false">Streamlit</button>
-<button class="chip" type="button" data-group="tech" data-filter="Trino" aria-pressed="false">Trino</button>
-</div></div>
-<p class="catalog-count" id="catalog-count">Showing 7 of 7 projects</p>
-<p class="vh" id="filter-status" role="status" aria-live="polite"></p>
-</div><div class="catalog-grid">
-<article class="project-card" data-cats="cloud" data-tech="Azure Data Factory|ADLS Gen2|Azure Databricks|PySpark|Azure SQL|PostgreSQL" data-search="healthgrid data platform metadata-driven azure data factory adls gen2 azure databricks pyspark azure sql postgresql full append merge control plane manifest watermark audit reliability cloud lakehouse">
-<div class="project-card-body">
-<p class="project-card-cats">Azure · Cloud Data Engineering</p>
-<h2><a href="/projects/healthgrid/">HealthGrid Data Platform</a></h2>
-<p>A metadata-driven Azure platform where a SQL control plane selects FULL, APPEND or MERGE processing, while file manifests, watermarks and audit controls govern movement from landing to curated data.</p>
-<ul class="tags" aria-label="Technologies"><li>Azure Data Factory</li><li>ADLS Gen2</li><li>Azure Databricks</li><li>PySpark</li><li>Azure SQL</li><li>PostgreSQL</li></ul>
-<p class="status">Completed · run end to end in Azure · synthetic data</p>
-<p class="project-card-links"><a href="/projects/healthgrid/">View case study</a><a href="https://github.com/viradidi/healthgrid-data-platform" target="_blank" rel="noopener noreferrer">GitHub repository<span class="vh"> (opens in a new tab)</span> ↗</a></p>
-</div></article>
+<a href="#main-content" class="skip-to-content">Skip to content</a>
+<nav class="site-nav">
+  <div class="container">
+    <a class="site-title" href="/">Isaiah Nyakundi</a>
+    <ul class="nav-links">
+      <li><a href="/">Home</a></li>
+      <li><a href="/about.html">About</a></li>
+      <li><a href="/projects/" class="active">Projects</a></li>
+      <li><a href="/blog.html">Blog</a></li>
+      <li><a href="/cv.html">CV</a></li>
+    </ul>
+  </div>
+</nav>
+<main id="main-content">
+  <section class="page-hero">
+    <div class="hero-glow hero-glow--1"></div>
+    <div class="hero-glow hero-glow--2"></div>
+    <div class="container">
+      <p class="page-hero-label">Projects</p>
+      <h1>Projects</h1>
+      <p class="page-hero-subtitle">End-to-end data engineering projects built around practical operational and analytical problems. 7 completed projects across 4 engineering tracks.</p>
+    </div>
+  </section>
 
-<article class="project-card" data-cats="cloud" data-tech="Azure Data Factory|ADLS Gen2|Azure Databricks|PySpark|FastAPI|Python|SQL" data-search="uber eats data analytics platform multi-source azure batch rest api csv relational sql ingestion orchestration checkpointed incremental loads reconciliation recovery runbooks">
-<div class="project-card-body">
-<p class="project-card-cats">Azure · Multi-source Batch Engineering</p>
-<h2><a href="/projects/uber-eats/">Uber Eats Data Analytics Platform</a></h2>
-<p>A multi-source Azure batch platform ingesting REST API, CSV and relational SQL data through Azure Data Factory into ADLS Gen2, with Databricks processing, checkpointed incremental loads, reconciliation and recovery runbooks.</p>
-<ul class="tags" aria-label="Technologies"><li>Azure Data Factory</li><li>ADLS Gen2</li><li>Azure Databricks</li><li>PySpark</li><li>FastAPI</li><li>Python</li><li>SQL</li></ul>
-<p class="status">Completed · run end to end in Azure · synthetic data</p>
-<p class="project-card-links"><a href="/projects/uber-eats/">View case study</a><a href="https://github.com/viradidi/uber-eats-data-analytics-platform" target="_blank" rel="noopener noreferrer">GitHub repository<span class="vh"> (opens in a new tab)</span> ↗</a></p>
-</div></article>
+  <div class="container has-page-hero">
+    <div class="filter-bar">
+      <label for="project-search" class="vh">Search projects by name or technology</label>
+      <input id="project-search" type="search" placeholder="Search projects or technologies" autocomplete="off" class="filter-search">
+      <button class="filter-tag active" type="button" data-group="cat" data-filter="all" aria-pressed="true">All disciplines</button>
+      <button class="filter-tag" type="button" data-group="cat" data-filter="cloud" aria-pressed="false">Cloud &amp; Lakehouse</button>
+      <button class="filter-tag" type="button" data-group="cat" data-filter="streaming" aria-pressed="false">Streaming &amp; Real-Time</button>
+      <button class="filter-tag" type="button" data-group="cat" data-filter="warehouse" aria-pressed="false">Warehouse &amp; Analytics</button>
+      <button class="filter-tag" type="button" data-group="cat" data-filter="fabric" aria-pressed="false">Microsoft Fabric &amp; BI</button>
+    </div>
+    <p id="catalog-count" class="muted">Showing 7 of 7 projects</p>
 
-<article class="project-card" data-cats="cloud" data-tech="Azure SQL|Azure Databricks|PySpark|Delta Lake|SQL" data-search="novacart incremental retail lakehouse azure sql lakehouse federation control table timestamp key watermarks delta merge scd type 2 databricks jobs gold analytical models">
-<div class="project-card-body">
-<p class="project-card-cats">Azure Databricks · Incremental Lakehouse</p>
-<h2><a href="/projects/novacart/">NovaCart Incremental Retail Lakehouse</a></h2>
-<p>An incremental retail lakehouse using Azure SQL federation, per-source timestamp and key watermarks, Delta MERGE, SCD Type 2 history, a Databricks Jobs workflow and Gold analytical models.</p>
-<ul class="tags" aria-label="Technologies"><li>Azure SQL</li><li>Azure Databricks</li><li>PySpark</li><li>Delta Lake</li><li>Unity Catalog</li><li>Databricks Jobs</li><li>SQL</li></ul>
-<p class="status">Completed · run end to end in Azure Databricks</p>
-<p class="project-card-links"><a href="/projects/novacart/">View case study</a><a href="https://github.com/viradidi/1NOVACART-CASE-STUDY" target="_blank" rel="noopener noreferrer">GitHub repository<span class="vh"> (opens in a new tab)</span> ↗</a></p>
-</div></article>
+    <div class="project-grid">
 
-<article class="project-card" data-cats="streaming" data-tech="PostgreSQL|Debezium|Apache Kafka|Apache Flink|Apache Iceberg|Trino|Apache Superset|Docker" data-search="atlasflow real-time logistics control tower cdc postgres debezium kafka flink sql iceberg bronze silver gold current state shipment risk classification trino superset">
-<div class="project-card-body">
-<p class="project-card-cats">Streaming &amp; Real-Time · CDC Data Platform</p>
-<h2><a href="/projects/atlasflow/">AtlasFlow: Real-Time Logistics Control Tower</a></h2>
-<p>A CDC-driven logistics platform: PostgreSQL changes flow through Debezium and Kafka, three Flink SQL jobs build Bronze, Silver and Gold Iceberg tables, and Trino serves analytics to Superset.</p>
-<ul class="tags" aria-label="Technologies"><li>PostgreSQL</li><li>Debezium</li><li>Apache Kafka</li><li>Apache Flink</li><li>Apache Iceberg</li><li>Trino</li><li>Apache Superset</li></ul>
-<p class="status">Completed · run end to end in local Docker Compose · synthetic data</p>
-<p class="project-card-links"><a href="/projects/atlasflow/">View case study</a><a href="https://github.com/viradidi/AtlasFlow" target="_blank" rel="noopener noreferrer">GitHub repository<span class="vh"> (opens in a new tab)</span> ↗</a></p>
-</div></article>
+      <div class="project-card" data-cats="cloud" data-tech="Azure Data Factory|ADLS Gen2|Azure Databricks|PySpark|Azure SQL|PostgreSQL" data-search="healthgrid data platform metadata-driven azure data factory adls gen2 azure databricks pyspark azure sql postgresql">
+        <span class="project-card-category">Azure · Cloud Data Engineering</span>
+        <h3><a href="/projects/healthgrid/">HealthGrid Data Platform</a></h3>
+        <p>A metadata-driven Azure platform where a SQL control plane selects FULL, APPEND or MERGE processing, while file manifests, watermarks and audit controls govern movement from landing to curated data.</p>
+        <ul class="tech-stack"><li>Azure Data Factory</li><li>ADLS Gen2</li><li>Azure Databricks</li><li>PySpark</li><li>Azure SQL</li><li>PostgreSQL</li></ul>
+        <p class="status">Completed · run end to end in Azure · synthetic data</p>
+        <p class="project-card-links"><a href="/projects/healthgrid/">View case study</a> <a href="https://github.com/viradidi/healthgrid-data-platform" target="_blank" rel="noopener">GitHub ↗</a></p>
+      </div>
 
-<article class="project-card" data-cats="warehouse" data-tech="Snowflake|Snowpipe|Streams and Tasks|Dynamic Tables|Azure Blob Storage|Event Grid|Streamlit|SQL" data-search="flowbridge event-driven snowflake platform azure blob storage notifications snowpipe auto ingest streams tasks stored procedures bronze silver gold dynamic tables secure views rbac streamlit">
-<div class="project-card-body">
-<p class="project-card-cats">Snowflake · Event-Driven Warehouse Engineering</p>
-<h2><a href="/projects/flowbridge/">FlowBridge Event-Driven Snowflake Platform</a></h2>
-<p>An event-driven Snowflake platform where Azure Blob Storage notifications trigger Snowpipe auto-ingest; Streams, Tasks and procedures build Bronze, Silver and Gold, with Dynamic Tables, secure serving views, RBAC and a Streamlit app.</p>
-<ul class="tags" aria-label="Technologies"><li>Snowflake</li><li>Snowpipe</li><li>Streams and Tasks</li><li>Dynamic Tables</li><li>Azure Blob Storage</li><li>Event Grid</li><li>Streamlit</li></ul>
-<p class="status">Completed · latest version rerun in Snowflake, 8 November 2026 · synthetic data</p>
-<p class="project-card-links"><a href="/projects/flowbridge/">View case study</a><a href="https://github.com/viradidi/FLOWBRIDGE-SNOWFLAKE-PROJECT" target="_blank" rel="noopener noreferrer">GitHub repository<span class="vh"> (opens in a new tab)</span> ↗</a></p>
-</div></article>
+      <div class="project-card" data-cats="cloud" data-tech="Azure Data Factory|ADLS Gen2|Azure Databricks|PySpark|FastAPI|Python|SQL" data-search="uber eats data analytics platform multi-source azure batch rest api csv sql ingestion reconciliation recovery runbooks">
+        <span class="project-card-category">Azure · Multi-source Batch Engineering</span>
+        <h3><a href="/projects/uber-eats/">Uber Eats Data Analytics Platform</a></h3>
+        <p>A multi-source Azure batch platform ingesting REST API, CSV and relational SQL data through Azure Data Factory into ADLS Gen2, with Databricks processing, checkpointed incremental loads, reconciliation and recovery runbooks.</p>
+        <ul class="tech-stack"><li>Azure Data Factory</li><li>ADLS Gen2</li><li>Azure Databricks</li><li>PySpark</li><li>FastAPI</li><li>Python</li><li>SQL</li></ul>
+        <p class="status">Completed · run end to end in Azure · synthetic data</p>
+        <p class="project-card-links"><a href="/projects/uber-eats/">View case study</a> <a href="https://github.com/viradidi/uber-eats-data-analytics-platform" target="_blank" rel="noopener">GitHub ↗</a></p>
+      </div>
 
-<article class="project-card" data-cats="fabric" data-tech="Microsoft Fabric|PySpark|Delta Lake|Power BI" data-search="medibridge hospital quality analytics microsoft fabric cms hospital general information bronze silver gold delta lake pyspark data quality six rules 5435 facilities 56 geographical groups healthcare reporting">
-<div class="project-card-body">
-<p class="project-card-cats">Microsoft Fabric · Healthcare Analytics</p>
-<h2><a href="/projects/medibridge/">MediBridge Hospital Quality Analytics</a></h2>
-<p>A healthcare-reference analytics platform that processes CMS hospital data through Fabric Bronze, Silver and Gold Delta layers, applies a six-rule persisted quality gate, and serves reconciled hospital and geographic outputs in Power BI.</p>
-<ul class="tags" aria-label="Technologies"><li>Microsoft Fabric</li><li>PySpark</li><li>Delta Lake</li><li>Power BI</li></ul>
-<p class="status">Completed · verified in Microsoft Fabric trial · 23 December 2026</p>
-<p class="project-card-links"><a href="/projects/medibridge/">View case study</a><a href="https://github.com/viradidi/viradidi.github.io/tree/main/projects/medibridge" target="_blank" rel="noopener noreferrer">GitHub handover files<span class="vh"> (opens in a new tab)</span> ↗</a></p>
-</div></article>
+      <div class="project-card" data-cats="cloud" data-tech="Azure SQL|Azure Databricks|PySpark|Delta Lake|SQL" data-search="novacart incremental retail lakehouse azure sql watermarks delta merge scd type 2 databricks jobs gold">
+        <span class="project-card-category">Azure Databricks · Incremental Lakehouse</span>
+        <h3><a href="/projects/novacart/">NovaCart Incremental Retail Lakehouse</a></h3>
+        <p>An incremental retail lakehouse using Azure SQL federation, per-source timestamp and key watermarks, Delta MERGE, SCD Type 2 history, a Databricks Jobs workflow and Gold analytical models.</p>
+        <ul class="tech-stack"><li>Azure SQL</li><li>Azure Databricks</li><li>PySpark</li><li>Delta Lake</li><li>Unity Catalog</li><li>Databricks Jobs</li><li>SQL</li></ul>
+        <p class="status">Completed · run end to end in Azure Databricks</p>
+        <p class="project-card-links"><a href="/projects/novacart/">View case study</a> <a href="https://github.com/viradidi/1NOVACART-CASE-STUDY" target="_blank" rel="noopener">GitHub ↗</a></p>
+      </div>
 
-<article class="project-card" data-cats="fabric" data-tech="Microsoft Fabric|PySpark|Fabric Warehouse|SQL Stored Procedures|DAX|Power BI|Fabric Data Pipelines" data-search="cfpb consumer complaint analytics historical consumer finance protection bureau complaint snapshot kaggle api fabric lakehouse pyspark validation quarantine silver gold star schema fact dimensions warehouse sql stored procedure dax semantic model power bi dev prod deployment pipeline">
-<div class="project-card-body">
-<p class="project-card-cats">Microsoft Fabric · Consumer Finance Analytics</p>
-<h2><a href="/projects/cfpb/">CFPB Consumer Complaint Analytics</a></h2>
-<p>An end-to-end Fabric analytics platform for a historical CFPB complaint dataset: ingestion to Lakehouse, PySpark validation and quarantine, Gold fact and dimension tables, a DAX semantic model, Power BI reporting and DEV-to-PROD deployment.</p>
-<ul class="tags" aria-label="Technologies"><li>Microsoft Fabric</li><li>Fabric Data Pipelines</li><li>Fabric Lakehouse</li><li>PySpark</li><li>Fabric Warehouse</li><li>SQL Stored Procedures</li><li>DAX</li><li>Power BI</li></ul>
-<p class="status">Completed · Microsoft Fabric · 903,983 source records; 7,052 quarantined</p>
-<p class="project-card-links"><a href="/projects/cfpb/">View case study</a><a href="https://github.com/viradidi/CFPB-Consumer-Complaint-Analytics" target="_blank" rel="noopener noreferrer">GitHub repository<span class="vh"> (opens in a new tab)</span> ↗</a></p>
-</div></article>
-</div>
-<p class="no-results" id="no-results" hidden>No projects match. Clear a filter or the search.</p>
-</div>
+      <div class="project-card" data-cats="streaming" data-tech="PostgreSQL|Debezium|Apache Kafka|Apache Flink|Apache Iceberg|Trino|Apache Superset|Docker" data-search="atlasflow real-time logistics control tower cdc postgres debezium kafka flink iceberg trino superset">
+        <span class="project-card-category">Streaming &amp; Real-Time · CDC Data Platform</span>
+        <h3><a href="/projects/atlasflow/">AtlasFlow: Real-Time Logistics Control Tower</a></h3>
+        <p>A CDC-driven logistics platform: PostgreSQL changes flow through Debezium and Kafka, three Flink SQL jobs build Bronze, Silver and Gold Iceberg tables, and Trino serves analytics to Superset.</p>
+        <ul class="tech-stack"><li>PostgreSQL</li><li>Debezium</li><li>Apache Kafka</li><li>Apache Flink</li><li>Apache Iceberg</li><li>Trino</li><li>Apache Superset</li></ul>
+        <p class="status">Completed · run end to end in local Docker Compose · synthetic data</p>
+        <p class="project-card-links"><a href="/projects/atlasflow/">View case study</a> <a href="https://github.com/viradidi/AtlasFlow" target="_blank" rel="noopener">GitHub ↗</a></p>
+      </div>
+
+      <div class="project-card" data-cats="warehouse" data-tech="Snowflake|Snowpipe|Streams and Tasks|Dynamic Tables|Azure Blob Storage|Event Grid|Streamlit|SQL" data-search="flowbridge event-driven snowflake platform azure blob storage snowpipe streams tasks dynamic tables rbac streamlit">
+        <span class="project-card-category">Snowflake · Event-Driven Warehouse Engineering</span>
+        <h3><a href="/projects/flowbridge/">FlowBridge Event-Driven Snowflake Platform</a></h3>
+        <p>An event-driven Snowflake platform where Azure Blob Storage notifications trigger Snowpipe auto-ingest; Streams, Tasks and procedures build Bronze, Silver and Gold, with Dynamic Tables, secure serving views, RBAC and a Streamlit app.</p>
+        <ul class="tech-stack"><li>Snowflake</li><li>Snowpipe</li><li>Streams and Tasks</li><li>Dynamic Tables</li><li>Azure Blob Storage</li><li>Event Grid</li><li>Streamlit</li></ul>
+        <p class="status">Completed · latest version rerun in Snowflake, 8 November 2026 · synthetic data</p>
+        <p class="project-card-links"><a href="/projects/flowbridge/">View case study</a> <a href="https://github.com/viradidi/FLOWBRIDGE-SNOWFLAKE-PROJECT" target="_blank" rel="noopener">GitHub ↗</a></p>
+      </div>
+
+      <div class="project-card" data-cats="fabric" data-tech="Microsoft Fabric|PySpark|Delta Lake|Power BI" data-search="medibridge hospital quality analytics microsoft fabric cms bronze silver gold delta lake pyspark data quality power bi">
+        <span class="project-card-category">Microsoft Fabric · Healthcare Analytics</span>
+        <h3><a href="/projects/medibridge/">MediBridge Hospital Quality Analytics</a></h3>
+        <p>A healthcare-reference analytics platform that processes CMS hospital data through Fabric Bronze, Silver and Gold Delta layers, applies a six-rule persisted quality gate, and serves reconciled hospital and geographic outputs in Power BI.</p>
+        <ul class="tech-stack"><li>Microsoft Fabric</li><li>PySpark</li><li>Delta Lake</li><li>Power BI</li></ul>
+        <p class="status">Completed · verified in Microsoft Fabric trial · 23 December 2026</p>
+        <p class="project-card-links"><a href="/projects/medibridge/">View case study</a> <a href="https://github.com/viradidi/viradidi.github.io/tree/main/projects/medibridge" target="_blank" rel="noopener">GitHub handover files ↗</a></p>
+      </div>
+
+      <div class="project-card" data-cats="fabric" data-tech="Microsoft Fabric|PySpark|Fabric Warehouse|SQL Stored Procedures|DAX|Power BI|Fabric Data Pipelines" data-search="cfpb consumer complaint analytics fabric pyspark validation quarantine star schema dax power bi deployment pipeline">
+        <span class="project-card-category">Microsoft Fabric · Consumer Finance Analytics</span>
+        <h3><a href="/projects/cfpb/">CFPB Consumer Complaint Analytics</a></h3>
+        <p>An end-to-end Fabric analytics platform for a historical CFPB complaint dataset: ingestion to Lakehouse, PySpark validation and quarantine, Gold fact and dimension tables, a DAX semantic model, Power BI reporting and DEV-to-PROD deployment.</p>
+        <ul class="tech-stack"><li>Microsoft Fabric</li><li>Fabric Data Pipelines</li><li>Fabric Lakehouse</li><li>PySpark</li><li>Fabric Warehouse</li><li>SQL Stored Procedures</li><li>DAX</li><li>Power BI</li></ul>
+        <p class="status">Completed · Microsoft Fabric · 903,983 source records; 7,052 quarantined</p>
+        <p class="project-card-links"><a href="/projects/cfpb/">View case study</a> <a href="https://github.com/viradidi/CFPB-Consumer-Complaint-Analytics" target="_blank" rel="noopener">GitHub ↗</a></p>
+      </div>
+
+    </div>
+    <p id="no-results" class="muted" hidden>No projects match. Clear a filter or the search.</p>
+  </div>
 </main>
-<footer class="foot"><div class="wrap"><div class="cols"><div><b>Isaiah Nyakundi</b><p>Data Engineer</p></div>
-<nav aria-label="Footer"><div><h4>Site</h4><a href="/projects/">Projects</a><a href="/blog.html">Blog</a><a href="/about.html">About</a><a href="/cv.html">CV</a></div>
-<div><h4>Connect</h4><a href="https://github.com/viradidi" target="_blank" rel="noopener noreferrer">GitHub<span class="vh"> (opens in a new tab)</span></a><a href="https://www.linkedin.com/in/isaiah-nyakundi-2b58812b4" target="_blank" rel="noopener noreferrer">LinkedIn<span class="vh"> (opens in a new tab)</span></a><a href="mailto:isaiahnyakundi87@gmail.com">Email</a></div></nav></div>
-<p class="copy">&copy; 2026 Isaiah Nyakundi</p></div></footer>
-<script src="/js/main.js" defer></script>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <span class="footer-name">Isaiah Nyakundi</span>
+        <span class="footer-tagline">Data Engineer</span>
+      </div>
+      <nav class="footer-nav">
+        <div class="footer-nav-group">
+          <span class="footer-nav-label">Site</span>
+          <a href="/projects/">Projects</a>
+          <a href="/blog.html">Blog</a>
+          <a href="/about.html">About</a>
+          <a href="/cv.html">CV</a>
+        </div>
+        <div class="footer-nav-group">
+          <span class="footer-nav-label">Connect</span>
+          <a href="https://github.com/viradidi" target="_blank" rel="noopener">GitHub</a>
+          <a href="https://www.linkedin.com/in/isaiah-nyakundi-2b58812b4" target="_blank" rel="noopener">LinkedIn</a>
+          <a href="mailto:isaiahnyakundi87@gmail.com">Email</a>
+        </div>
+      </nav>
+    </div>
+    <div class="footer-bottom">
+      <p class="footer-copy">&copy; 2026 Isaiah Nyakundi</p>
+    </div>
+  </div>
+</footer>
+<script src="/assets/js/reveal.js" defer></script>
+<script src="/assets/js/projects.js" defer></script>
 </body>
 </html>
