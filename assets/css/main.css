@@ -1424,3 +1424,15 @@ main.container.has-page-hero {
 /* Respect the hidden attribute, which the card and filter display rules would otherwise override */
 [hidden] { display: none !important; }
 .filter-search { min-width: 16rem; padding: 0.5rem 0.9rem; border: 1px solid var(--border); border-radius: 999px; background: var(--bg); color: var(--text); font: inherit; }
+
+/* Page-level fixes for ported pages */
+.vh {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
+}
+.filter-bar { max-width: 100%; }
+.filter-bar .filter-search { flex-basis: 100%; max-width: 28rem; margin: 0 auto 0.4rem; }
+
+.project-card-links { display: flex; flex-wrap: wrap; gap: 0.4rem 1.1rem; margin-top: auto; font-weight: 600; font-size: 0.92rem; }
+.project-card-links a { color: var(--accent); }
+.project-card-links a:hover { color: var(--accent-hover); }
