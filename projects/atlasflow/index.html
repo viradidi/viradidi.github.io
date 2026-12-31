@@ -142,6 +142,21 @@
         </ul>
       </section>
 
+            <section id="production">
+        <h2>Production considerations</h2>
+        <p>AtlasFlow runs locally on synthetic data. These are the changes I would make before running it as a production service.</p>
+        <ul>
+          <li><strong>Replication and connector health.</strong> Debezium depends on PostgreSQL logical replication. In production I would alert on replication slot lag, because an unread slot keeps WAL on disk and can fill the database's storage. I would also alert on connector task failures and restart them automatically.</li>
+          <li><strong>Schema changes.</strong> A new or altered source column can break the Bronze-to-Silver parsing. I would add a schema registry or versioned schemas, and route unparseable events to a dead-letter topic instead of stopping the job.</li>
+          <li><strong>Exactly-once guarantees.</strong> The Flink jobs should use checkpointing with an end-to-end exactly-once sink for Iceberg. I would test a forced failure and restart, and confirm that no shipment is duplicated or lost.</li>
+          <li><strong>Gold rebuild and backfill.</strong> Gold is an upsert table keyed by <code>shipment_id</code>. A bug in the risk rules would leave wrong classifications until those rows change again. I would add a replay path that rebuilds Gold from Silver, and a reconciliation query that compares Gold row counts against the source.</li>
+          <li><strong>Partitioning and volume.</strong> The single CDC topic was a deliberate simplification. At higher volume I would partition it by shipment and check that consumer parallelism matches the partition count.</li>
+          <li><strong>Testing beyond static checks.</strong> The current CI validates structure and syntax but does not run the stack. I would add unit tests for the risk-classification rules and an integration test that runs the full pipeline on a small fixture and checks the Gold output.</li>
+          <li><strong>Security and secrets.</strong> Database and object-storage credentials are local defaults in Docker Compose. I would move them to a secrets manager and restrict network access between services.</li>
+          <li><strong>Cost and retention.</strong> Iceberg snapshots and Silver history grow without limit. I would set a snapshot-expiry policy and a retention period for Silver, and measure storage growth per day.</li>
+        </ul>
+      </section>
+
       <section id="docs">
         <h2>Documentation and source code</h2>
         <ul>
