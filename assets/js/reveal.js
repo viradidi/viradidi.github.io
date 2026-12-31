@@ -1,6 +1,6 @@
 // Fade sections and cards in as they scroll into view.
 (function () {
-  var selector = '.home-section, .stat, .project-card, .writing-card, .tool-group';
+  var selector = '.home-section, .stat, .project-card, .writing-card, .tool-group, .blog-card, .value-card, .about-fact-chip, .about-section, .about-contact';
   var items = document.querySelectorAll(selector);
   if (!('IntersectionObserver' in window)) {
     items.forEach(function (el) { el.classList.add('in-view'); });

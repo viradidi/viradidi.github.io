@@ -4,42 +4,101 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light">
-<meta name="theme-color" content="#ffffff">
+<meta name="theme-color" content="#f3f1e9">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'">
-<title>Blog | Isaiah Nyakundi</title>
-<meta name="description" content="Long-form engineering notes on streaming state, version-aware merges, incremental cursors and the failure cases that shape reliable data platforms.">
-<link rel="canonical" href="https://viradidi.github.io/blog.html">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%232b3a2f'/%3E%3Ctext x='16' y='22' font-size='15' font-family='Arial' font-weight='700' text-anchor='middle' fill='white'%3EIN%3C/text%3E%3C/svg%3E">
-<meta property="og:type" content="website">
-<meta property="og:site_name" content="Isaiah Nyakundi">
-<meta property="og:title" content="Blog | Isaiah Nyakundi">
-<meta property="og:description" content="Long-form engineering notes on streaming state, version-aware merges, incremental cursors and the failure cases that shape reliable data platforms.">
-<meta property="og:url" content="https://viradidi.github.io/blog.html">
-<meta property="og:image" content="https://viradidi.github.io/assets/og-image.png">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Isaiah Nyakundi, Data Engineer | Cloud Engineer | Analytics Engineer">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://viradidi.github.io/assets/og-image.png">
-<meta name="twitter:image:alt" content="Isaiah Nyakundi, Data Engineer | Cloud Engineer | Analytics Engineer">
-<link rel="stylesheet" href="/css/style.css">
+<link rel="stylesheet" href="/assets/css/theme.css">
+<link rel="stylesheet" href="/assets/css/main.css">
 </head>
 <body>
-<a class="skip" href="#main">Skip to content</a>
-<header class="site"><div class="wrap"><a class="brand" href="/">Isaiah Nyakundi</a><button type="button" class="nav-toggle" aria-expanded="false" aria-controls="site-nav">Menu</button><nav aria-label="Main" id="site-nav"><ul><li><a href="/">Home</a></li><li><a href="/about.html">About</a></li><li><a href="/projects/">Projects</a></li><li><a href="/blog.html" aria-current="page">Blog</a></li><li><a href="/cv.html">CV</a></li></ul></nav></div></header>
-<main id="main">
-<div class="wrap">
-<header class="blog-header"><h1>Engineering Blog</h1><p>Long-form engineering notes on streaming state, version-aware merges, incremental cursors and the failure cases that shape reliable data platforms.</p></header>
-<article class="blog-card"><a class="blog-card-link" href="/post-atlasflow-silver-gold.html"><div class="blog-card-meta"><time datetime="2026-11-12">12 November 2026</time><span class="blog-card-dot">&middot;</span><span>8 min read</span><span class="blog-card-dot">&middot;</span><span>Updated 22 Nov 2026</span></div><h2>Why Silver stays append-only while Gold rebuilds state</h2><p>A detailed look at AtlasFlow’s PostgreSQL CDC history, Flink state reconstruction, delete semantics, event ordering and Iceberg current-state serving.</p><ul class="blog-card-tags" aria-label="Topics"><li class="blog-tag">streaming</li><li class="blog-tag">cdc</li><li class="blog-tag">flink</li><li class="blog-tag">iceberg</li></ul><span class="blog-card-arrow" aria-hidden="true">&rarr;</span></a></article>
-<article class="blog-card"><a class="blog-card-link" href="/post-healthgrid-version-guarded-merge.html"><div class="blog-card-meta"><time datetime="2026-11-10">10 November 2026</time><span class="blog-card-dot">&middot;</span><span>8 min read</span><span class="blog-card-dot">&middot;</span><span>Updated 22 Nov 2026</span></div><h2>Why I merge on a key and guard it with a version</h2><p>How HealthGrid validates keys, compares source versions, rejects equal-version conflicts and coordinates Delta writes with ADF checkpoint progress.</p><ul class="blog-card-tags" aria-label="Topics"><li class="blog-tag">delta-lake</li><li class="blog-tag">pyspark</li><li class="blog-tag">merge</li><li class="blog-tag">azure</li></ul><span class="blog-card-arrow" aria-hidden="true">&rarr;</span></a></article>
-<article class="blog-card"><a class="blog-card-link" href="/post-safe-replays.html"><div class="blog-card-meta"><time datetime="2026-11-07">7 November 2026</time><span class="blog-card-dot">&middot;</span><span>9 min read</span><span class="blog-card-dot">&middot;</span><span>Updated 22 Nov 2026</span></div><h2>Making incremental loads safe to replay</h2><p>Composite cursors, idempotent Delta writes, write-before-checkpoint ordering, compare-and-swap progress and the limits of timestamp-based extraction.</p><ul class="blog-card-tags" aria-label="Topics"><li class="blog-tag">incremental-loading</li><li class="blog-tag">idempotency</li><li class="blog-tag">watermarks</li><li class="blog-tag">delta-lake</li></ul><span class="blog-card-arrow" aria-hidden="true">&rarr;</span></a></article>
-<aside class="blog-scope-note"><strong>How these articles are grounded</strong><p>Examples are drawn from the implementations and engineering contracts in my portfolio repositories. The projects use synthetic demonstration data; each article distinguishes implemented behaviour from production-hardening recommendations and documented limitations.</p></aside></div>
+<a href="#main-content" class="skip-to-content">Skip to content</a>
+<nav class="site-nav">
+  <div class="container">
+    <a class="site-title" href="/">Isaiah Nyakundi</a>
+    <ul class="nav-links">
+      <li><a href="/">Home</a></li>
+      <li><a href="/about.html">About</a></li>
+      <li><a href="/projects/">Projects</a></li>
+      <li><a href="/blog.html" class="active">Blog</a></li>
+      <li><a href="/cv.html">CV</a></li>
+    </ul>
+  </div>
+</nav>
+<main id="main-content">
+  <section class="page-hero">
+    <div class="hero-glow hero-glow--1"></div>
+    <div class="hero-glow hero-glow--2"></div>
+    <div class="container">
+      <p class="page-hero-label">Blog</p>
+      <h1>Engineering Blog</h1>
+      <p class="page-hero-subtitle">Long-form engineering notes on streaming state, version-aware merges, incremental cursors and the failure cases that shape reliable data platforms.</p>
+    </div>
+  </section>
+
+  <div class="container has-page-hero">
+    <article class="blog-card">
+      <a class="blog-card-link" href="/post-atlasflow-silver-gold.html">
+        <div class="blog-card-meta"><time datetime="2026-11-12">12 November 2026</time><span class="blog-card-dot">&middot;</span><span>8 min read</span></div>
+        <h2>Why Silver stays append-only while Gold rebuilds state</h2>
+        <p>A detailed look at AtlasFlow's PostgreSQL CDC history, Flink state reconstruction, delete semantics, event ordering and Iceberg current-state serving.</p>
+        <div class="blog-card-tags"><span class="blog-tag">streaming</span><span class="blog-tag">cdc</span><span class="blog-tag">flink</span><span class="blog-tag">iceberg</span></div>
+        <span class="blog-card-arrow">&rarr;</span>
+      </a>
+    </article>
+    <article class="blog-card">
+      <a class="blog-card-link" href="/post-healthgrid-version-guarded-merge.html">
+        <div class="blog-card-meta"><time datetime="2026-11-10">10 November 2026</time><span class="blog-card-dot">&middot;</span><span>8 min read</span></div>
+        <h2>Why I merge on a key and guard it with a version</h2>
+        <p>How HealthGrid validates keys, compares source versions, rejects equal-version conflicts and coordinates Delta writes with ADF checkpoint progress.</p>
+        <div class="blog-card-tags"><span class="blog-tag">delta-lake</span><span class="blog-tag">pyspark</span><span class="blog-tag">merge</span><span class="blog-tag">azure</span></div>
+        <span class="blog-card-arrow">&rarr;</span>
+      </a>
+    </article>
+    <article class="blog-card">
+      <a class="blog-card-link" href="/post-safe-replays.html">
+        <div class="blog-card-meta"><time datetime="2026-11-07">7 November 2026</time><span class="blog-card-dot">&middot;</span><span>9 min read</span></div>
+        <h2>Making incremental loads safe to replay</h2>
+        <p>Composite cursors, idempotent Delta writes, write-before-checkpoint ordering, compare-and-swap progress and the limits of timestamp-based extraction.</p>
+        <div class="blog-card-tags"><span class="blog-tag">incremental-loading</span><span class="blog-tag">idempotency</span><span class="blog-tag">watermarks</span><span class="blog-tag">delta-lake</span></div>
+        <span class="blog-card-arrow">&rarr;</span>
+      </a>
+    </article>
+    <aside class="about-section">
+      <h2>How these articles are grounded</h2>
+      <p>Examples are drawn from the implementations and engineering contracts in my portfolio repositories. The projects use synthetic demonstration data; each article distinguishes implemented behaviour from production-hardening recommendations and documented limitations.</p>
+    </aside>
+  </div>
 </main>
-<footer class="foot"><div class="wrap"><div class="cols"><div><b>Isaiah Nyakundi</b><p>Data Engineer</p></div>
-<nav aria-label="Footer"><div><h4>Site</h4><a href="/projects/">Projects</a><a href="/blog.html">Blog</a><a href="/about.html">About</a><a href="/cv.html">CV</a></div>
-<div><h4>Connect</h4><a href="https://github.com/viradidi" target="_blank" rel="noopener noreferrer">GitHub<span class="vh"> (opens in a new tab)</span></a><a href="https://www.linkedin.com/in/isaiah-nyakundi-2b58812b4" target="_blank" rel="noopener noreferrer">LinkedIn<span class="vh"> (opens in a new tab)</span></a><a href="mailto:isaiahnyakundi87@gmail.com">Email</a></div></nav></div>
-<p class="copy">&copy; 2026 Isaiah Nyakundi</p></div></footer>
-<script src="/js/main.js" defer></script>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <span class="footer-name">Isaiah Nyakundi</span>
+        <span class="footer-tagline">Data Engineer</span>
+      </div>
+      <nav class="footer-nav">
+        <div class="footer-nav-group">
+          <span class="footer-nav-label">Site</span>
+          <a href="/projects/">Projects</a>
+          <a href="/blog.html">Blog</a>
+          <a href="/about.html">About</a>
+          <a href="/cv.html">CV</a>
+        </div>
+        <div class="footer-nav-group">
+          <span class="footer-nav-label">Connect</span>
+          <a href="https://github.com/viradidi" target="_blank" rel="noopener">GitHub</a>
+          <a href="https://www.linkedin.com/in/isaiah-nyakundi-2b58812b4" target="_blank" rel="noopener">LinkedIn</a>
+          <a href="mailto:isaiahnyakundi87@gmail.com">Email</a>
+        </div>
+      </nav>
+    </div>
+    <div class="footer-bottom">
+      <p class="footer-copy">&copy; 2026 Isaiah Nyakundi</p>
+    </div>
+  </div>
+</footer>
+<script src="/assets/js/reveal.js" defer></script>
 </body>
 </html>
