@@ -1436,3 +1436,25 @@ main.container.has-page-hero {
 .project-card-links { display: flex; flex-wrap: wrap; gap: 0.4rem 1.1rem; margin-top: auto; font-weight: 600; font-size: 0.92rem; }
 .project-card-links a { color: var(--accent); }
 .project-card-links a:hover { color: var(--accent-hover); }
+
+/* Architecture diagrams on case-study pages: scale to the column, never overflow */
+.project-body figure,
+figure.frame {
+  margin: 1.75rem 0;
+  max-width: 100%;
+}
+.project-body figure img,
+figure.frame img {
+  display: block;
+  max-width: 100%;
+  width: 100%;
+  height: auto;
+  margin: 0 auto;
+}
+.project-body figure figcaption,
+figure.frame figcaption {
+  color: var(--text-light);
+  font-size: 0.85rem;
+  margin-top: 0.5rem;
+  text-align: center;
+}
