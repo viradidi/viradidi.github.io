@@ -1,0 +1,16 @@
+name: 'orders_medallion'
+version: '1.0.0'
+config-version: 2
+
+profile: 'orders_medallion'
+
+model-paths: ["models"]
+seed-paths: ["seeds"]
+test-paths: ["tests"]
+
+models:
+  orders_medallion:
+    staging:
+      +materialized: view
+    marts:
+      +materialized: table

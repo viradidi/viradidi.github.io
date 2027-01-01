@@ -1,0 +1,17 @@
+# Copy to ~/.dbt/profiles.yml. Never commit real credentials.
+orders_medallion:
+  target: local
+  outputs:
+    local:
+      type: duckdb
+      path: orders.duckdb
+      threads: 4
+
+    databricks:
+      type: databricks
+      catalog: "{{ env_var('DBT_DATABRICKS_CATALOG') }}"
+      schema: orders_dev
+      host: "{{ env_var('DBT_DATABRICKS_HOST') }}"
+      http_path: "{{ env_var('DBT_DATABRICKS_HTTP_PATH') }}"
+      token: "{{ env_var('DBT_DATABRICKS_TOKEN') }}"
+      threads: 4
