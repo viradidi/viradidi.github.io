@@ -45,16 +45,17 @@
 
   <section class="cv-section" id="summary">
     <h2>Summary</h2>
-    <p>2 years of end to end freelance design and delivery experience implementing cloud data processing pipelines both in batch and real-time on Azure, Databricks and Snowflake. Specialist in building functional and robust end to end ingestion and lakehouse workflows with Python, SQL and Pyspark using incremental loading, metadata-driven orchestration, data-quality gates and auditability to make pipelines deterministic and safe to rerun. I also have project experience with Kafka, Flink, Apache Iceberg and Microsoft Fabric. Projects below have been built and run end to end in those environments.</p>
+    <p>2 years of end to end freelance design and delivery experience implementing cloud data processing pipelines both in batch and real-time. My core stack is Microsoft Fabric, Azure Databricks and dbt, built on Microsoft Azure, with Snowflake, Kafka and Flink. Specialist in building functional and robust end to end ingestion and lakehouse workflows with Python, SQL and Pyspark using incremental loading, metadata-driven orchestration, data-quality gates and auditability to make pipelines deterministic and safe to rerun. I also have project experience with Kafka, Flink, Apache Iceberg and Microsoft Fabric. Projects below have been built and run end to end in those environments.</p>
   </section>
 
   <section class="cv-section" id="technical-skills">
     <h2>Technical Skills</h2>
     <ul class="cv-skills">
+      <li><strong>Core stack:</strong> Microsoft Fabric, Azure Databricks, dbt, Microsoft Azure</li>
       <li><strong>Data programming &amp; querying:</strong> Python, SQL, PySpark, Flink SQL</li>
-      <li><strong>Cloud platforms:</strong> Microsoft Azure (ADLS Gen2, Data Factory, Databricks, Key Vault, Azure SQL), Microsoft Fabric, Snowflake</li>
+      <li><strong>Cloud platforms:</strong> Microsoft Azure (ADLS Gen2, Data Factory, Databricks, Key Vault, Azure SQL), Microsoft Fabric (Lakehouse, Warehouse, Direct Lake), Snowflake</li>
       <li><strong>Data processing and streaming:</strong> Apache Spark, Delta Lake, Apache Iceberg, Apache Kafka, Debezium (PostgreSQL CDC), Apache Flink, Trino</li>
-      <li><strong>Integration and orchestration:</strong> Azure Data Factory, Databricks Jobs, Snowpipe, Snowflake Streams and Tasks, Apache Airflow, REST APIs</li>
+      <li><strong>Integration and orchestration:</strong> Azure Data Factory, Fabric pipelines, Databricks Jobs, Snowpipe, Snowflake Streams and Tasks, Apache Airflow, REST APIs</li>
       <li><strong>Data modelling and analytics:</strong> Star schema, SCD Types 1 and 2, dbt, Power BI, Apache Superset, Streamlit</li>
       <li><strong>Quality, visibility and DevOps:</strong> Data quality checks, audit logging, reconciliation, Prometheus, Grafana, Docker, Docker Compose, GitHub Actions, Git, pytest</li>
     </ul>
@@ -66,67 +67,61 @@
       <h3>Freelance Data Engineer</h3>
       <p class="cv-meta">Independent &middot; Nairobi, Kenya &middot; December 2024 &ndash; Present</p>
       <ul>
-        <li>Building and maintaining cloud data pipelines and lakehouses on Azure &amp; Snowflake, including source ingestion and transformation and analytics-ready data.</li>
-        <li>Define techniques such as incremental load through watermarks, control tables and file manifest to handle repeat loads and enable safe rerun of the pipeline.</li>
-        <li>Apply data-quality rules, audit logging, and reconciliation throughout pipeline stages; validate business keys and quarantine records not meeting specified criteria.</li>
-        <li>Build data transformations using Python, PySpark, and SQL. Schedule data workflows using Azure Data Factory, Databricks Jobs, and Snowflake Tasks.</li>
+        <li>Building and maintaining cloud data pipelines and lakehouses on Microsoft Azure, Fabric and Snowflake, including source ingestion, transformation and analytics-ready data.</li>
+        <li>Define techniques such as incremental load through watermarks, control tables and file manifests to handle repeat loads and enable safe rerun of the pipeline.</li>
+        <li>Apply data-quality rules, audit logging and reconciliation throughout pipeline stages; validate business keys and quarantine records that do not meet the specified criteria.</li>
+        <li>Build data transformations using Python, PySpark and SQL. Schedule data workflows using Azure Data Factory, Fabric pipelines, Databricks Jobs and Snowflake Tasks.</li>
       </ul>
     </div>
   </section>
 
   <section class="cv-section" id="projects">
-    <h2>Projects</h2>
-    <div class="cv-entry">
-      <h3>AtlasFlow: Real-Time Logistics Control Tower</h3>
-      <p class="cv-meta">PostgreSQL | Debezium | Apache Kafka | Apache Flink SQL | Apache Iceberg | Trino | Apache Superset | Docker Compose</p>
-      <ul>
-        <li>Captured PostgreSQL changes with Debezium and Kafka. Created three Flink SQL streaming jobs, and used them to write the Bronze, Silver and Gold (Iceberg) tables.</li>
-        <li>Modelled Gold to maintain one current record per shipment, keyed, with risk classification rules.</li>
-        <li>Served the curated shipment data through Trino and Apache Superset. Ran the entire stack end to end in Docker Compose on synthetic data.</li>
-      </ul>
-    </div>
-    <div class="cv-entry">
-      <h3>HealthGrid Data Platform</h3>
-      <p class="cv-meta">Azure Databricks | PySpark | Azure SQL | PostgreSQL | ADLS Gen2</p>
-      <ul>
-        <li>Created a metadata-based Azure platform where Azure SQL control tables determine FULL, APPEND or MERGE loading per source. Used watermarks and a file manifest to avoid reloads; for MERGE, the source key is null-checked and duplicate-checked, and only a newer source version is loaded.</li>
-        <li>Added audit logs throughout processing from landing to Gold, with end-to-end execution on Azure using synthetic data.</li>
-      </ul>
-    </div>
-    <div class="cv-entry">
-      <h3>Uber Eats Data Analytics Platform</h3>
-      <p class="cv-meta">Azure Databricks | PySpark | FastAPI | Python</p>
-      <ul>
-        <li>Designed and built three metadata-driven Data Factory pipelines to load REST API, CSV and SQL sources into ADLS Gen2. Built Bronze and Silver with Databricks PySpark and published Gold with reconciliation checks.</li>
-        <li>Added checkpointed incremental loads and recovery runbooks. Deployed and ran end to end in Azure using synthetic data.</li>
-      </ul>
-    </div>
-    <div class="cv-entry">
-      <h3>NovaCart Incremental Retail Lakehouse</h3>
-      <p class="cv-meta">Azure Databricks | Delta Lake | PySpark | Azure SQL | Databricks Jobs</p>
-      <ul>
-        <li>Connected to Azure SQL data and built incremental Bronze, Silver and Gold layers with timestamp and key watermarks in a control table.</li>
-        <li>Used Delta MERGE and SCD Type 2 to retain changes to historical retail order history and track how records change over time.</li>
-        <li>Ordered the layers using a Databricks Job and published a Gold set of analytical models. The workflow is designed to be rerunnable; resources were taken down after each run to minimise cost.</li>
-      </ul>
-    </div>
-    <div class="cv-entry">
-      <h3>FlowBridge Snowflake Project</h3>
-      <p class="cv-meta">Snowflake | Snowpipe | Streams and Tasks | ADLS Gen2 | Streamlit</p>
-      <ul>
-        <li>Configured event-driven ingestion from Azure Blob Storage to Snowflake with Snowpipe auto-ingest.</li>
-        <li>Built the Bronze, Silver and Gold data using Streams and Tasks. Modelled the warehouse as a star schema with SCD Type 1. Published serving data for a Streamlit dashboard. The latest build re-ran successfully on Snowflake on 8 November 2026 (with mock data).</li>
-      </ul>
-    </div>
+    <h2>Featured Projects</h2>
+
     <div class="cv-entry">
       <h3>CFPB Consumer Complaint Analytics</h3>
-      <p class="cv-meta">Microsoft Fabric | PySpark | Fabric Lakehouse | Fabric Warehouse | Power BI</p>
+      <p class="cv-meta">Microsoft Fabric | PySpark | Fabric Lakehouse | Fabric Warehouse | Direct Lake | Power BI &middot; Handover-ready</p>
       <ul>
-        <li>Ingested the CFPB CSV through the Kaggle API and a Fabric pipeline into a Bronze Lakehouse.</li>
-        <li>Profiled and cleaned records with PySpark into Silver; quarantined invalid date sequences and loaded Gold fact and dimension tables into a Fabric Warehouse using a stored procedure.</li>
-        <li>Built a semantic model behind a three-page Power BI report. Silver 896,931, quarantine 7,052, reconciliation 903,983 source records. End to end in Fabric with DEV-to-PROD deployment, using real CFPB complaint data.</li>
+        <li>Ingested 903,983 historical CFPB consumer complaint records, obtained through the Kaggle API, with a Fabric pipeline into a Bronze Lakehouse.</li>
+        <li>Profiled and cleaned the records with PySpark into Silver. Quarantined 7,052 records with invalid date sequences rather than guessing values, and reconciled the counts across layers.</li>
+        <li>Loaded Gold fact and dimension tables into a Fabric Warehouse with a stored procedure. Built a Direct Lake semantic model with DAX measures behind a three-page Power BI report.</li>
+        <li>Promoted the solution from DEV to PROD with Fabric deployment pipelines. One end-to-end run succeeded across ingestion, Silver processing, SQL endpoint refresh, Gold load and semantic-model refresh.</li>
+        <li>Documented the known follow-ups: the Gold load is a full refresh without an explicit transaction, and the Fabric trial capacity has a documented expiry contingency.</li>
       </ul>
     </div>
+
+    <div class="cv-entry">
+      <h3>HealthGrid Data Platform</h3>
+      <p class="cv-meta">Azure Data Factory | Azure Databricks | PySpark | Delta Lake | Unity Catalog | Azure SQL | ADLS Gen2 | GitHub Actions</p>
+      <ul>
+        <li>Designed a metadata-driven platform where Azure SQL control tables set the load strategy per source: FULL, APPEND or version-aware MERGE. Watermarks and a file manifest prevent reloads.</li>
+        <li>Built master and child Data Factory pipelines for source-to-Silver ingestion, Silver-to-Gold processing and status notification. Audit records are kept per run, table and stage, with idempotent retries.</li>
+        <li>Produced three Gold datasets with Databricks SQL notebooks (patient_360, hospital_daily_summary and lab_test_trends). Each notebook runs preflight checks on unique keys and non-null join fields before it rebuilds its table.</li>
+        <li>Governed the datasets with Unity Catalog, and added a GitHub Actions workflow that validates the repository on each change.</li>
+        <li>Deployed and ran the platform end to end in Azure on 22 November 2026 using synthetic patient and laboratory data. The environment was decommissioned afterwards to control cost.</li>
+      </ul>
+    </div>
+
+    <div class="cv-entry">
+      <h3>NovaCart Incremental Retail Lakehouse</h3>
+      <p class="cv-meta">Azure Databricks | Lakehouse Federation | Delta Lake | PySpark | Azure SQL | Unity Catalog | Databricks Jobs</p>
+      <ul>
+        <li>Connected to Azure SQL through Lakehouse Federation and built incremental Bronze, Silver and Gold layers. Timestamp and primary-key watermarks in a control table drive each run.</li>
+        <li>Used Delta MERGE for incremental upserts and SCD Type 2 to keep retail order history, so changes to orders can be tracked over time.</li>
+        <li>Cleaned and standardised the Silver layer with locale-aware amount parsing, deduplication and data-quality handling. Gold analytics are exposed through a Databricks SQL dashboard with a SQL alert.</li>
+        <li>Ordered the layers with a saved Databricks Job. Ran the project end to end in Azure Databricks on 5 November 2026, then decommissioned the workspace to control cost.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="cv-section" id="other-projects">
+    <h2>Other Projects</h2>
+    <ul>
+      <li><strong>AtlasFlow: Real-Time Logistics Control Tower</strong> (PostgreSQL, Debezium, Kafka, Flink SQL, Iceberg, Trino, Superset). Streaming pipeline run end to end in Docker Compose on synthetic data.</li>
+      <li><strong>Uber Eats Data Analytics Platform</strong> (Azure Data Factory, Databricks, ADLS Gen2, FastAPI). Three metadata-driven ingestion pipelines with checkpointed incremental loads; the restored Azure deployment ran without runtime errors.</li>
+      <li><strong>FlowBridge Snowflake Project</strong> (Snowflake, Snowpipe, Streams and Tasks, Dynamic Tables, Streamlit). Event-driven ingestion from Azure Blob Storage; rerun on 8 November 2026 with illustrative data.</li>
+      <li><strong>MediBridge</strong> (Microsoft Fabric). Healthcare data engineering on public CMS hospital data; completed as a development and trial implementation.</li>
+    </ul>
   </section>
 
   <section class="cv-section" id="education">
