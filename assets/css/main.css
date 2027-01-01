@@ -1495,3 +1495,8 @@ figure.frame figcaption {
 }
 .post-tags { list-style: none; padding: 0; margin: 1rem 0 0; display: flex; flex-wrap: wrap; gap: 0.4rem; justify-content: center; }
 .post-tags li { margin: 0; }
+
+/* 404 page */
+.four-oh-four { text-align: center; padding: 3rem 0; }
+.four-oh-four h1 { font-size: clamp(2.4rem, 6vw, 3.6rem); }
+.four-oh-four-links { list-style: none; padding: 0; justify-content: center; margin-top: 1.5rem; }
