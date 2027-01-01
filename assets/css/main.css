@@ -1458,3 +1458,40 @@ figure.frame figcaption {
   margin-top: 0.5rem;
   text-align: center;
 }
+
+/* Blog post extras: contents box, callouts, tables, references, code */
+.post-toc {
+  margin: 0 0 2rem;
+  padding: 1.1rem 1.4rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--bg-subtle);
+}
+.post-toc strong { display: block; margin-bottom: 0.5rem; }
+.post-toc ol { padding-left: 1.25rem; margin: 0; }
+.post-toc li { margin-bottom: 0.25rem; }
+.post-callout {
+  margin: 1.75rem 0;
+  padding: 1rem 1.25rem;
+  border-left: 4px solid var(--accent);
+  border-radius: 0 var(--radius) var(--radius) 0;
+  background: var(--bg-subtle);
+}
+.post-callout p:last-child { margin-bottom: 0; }
+.post-table-wrap { overflow-x: auto; margin: 1.5rem 0; }
+.post-table-wrap table { width: 100%; border-collapse: collapse; font-size: 0.92rem; }
+.post-table-wrap th, .post-table-wrap td {
+  padding: 0.55rem 0.7rem; border-bottom: 1px solid var(--border); text-align: left; vertical-align: top;
+}
+.post-table-wrap th { font-weight: 650; }
+.post-reference-list { padding-left: 1.25rem; font-size: 0.92rem; color: var(--text-secondary); }
+.post-body pre {
+  overflow-x: auto; padding: 1rem 1.1rem; margin: 1.25rem 0;
+  background: var(--bg-subtle); border: 1px solid var(--border); border-radius: var(--radius);
+  font-size: 0.85rem; line-height: 1.5;
+}
+.post-body :not(pre) > code {
+  background: var(--bg-subtle); padding: 0.1rem 0.35rem; border-radius: 4px; font-size: 0.9em;
+}
+.post-tags { list-style: none; padding: 0; margin: 1rem 0 0; display: flex; flex-wrap: wrap; gap: 0.4rem; justify-content: center; }
+.post-tags li { margin: 0; }

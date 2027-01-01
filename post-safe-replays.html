@@ -4,37 +4,34 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light">
-<meta name="theme-color" content="#ffffff">
+<meta name="theme-color" content="#f3f1e9">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'">
 <title>Making incremental loads safe to replay | Isaiah Nyakundi</title>
 <meta name="description" content="A practical engineering guide to replay-safe incremental pipelines: composite cursors, write-before-checkpoint ordering, idempotent Delta merges, concurrency guards and reconciliation.">
-<link rel="canonical" href="https://viradidi.github.io/post-safe-replays.html">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%232b3a2f'/%3E%3Ctext x='16' y='22' font-size='15' font-family='Arial' font-weight='700' text-anchor='middle' fill='white'%3EIN%3C/text%3E%3C/svg%3E">
-<meta property="og:type" content="article">
-<meta property="og:site_name" content="Isaiah Nyakundi">
-<meta property="og:title" content="Making incremental loads safe to replay | Isaiah Nyakundi">
-<meta property="og:description" content="A practical engineering guide to replay-safe incremental pipelines: composite cursors, write-before-checkpoint ordering, idempotent Delta merges, concurrency guards and reconciliation.">
-<meta property="og:url" content="https://viradidi.github.io/post-safe-replays.html">
-<meta property="og:image" content="https://viradidi.github.io/assets/og-image.png">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Isaiah Nyakundi, Data Engineer | Cloud Engineer | Analytics Engineer">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://viradidi.github.io/assets/og-image.png">
-<meta name="twitter:image:alt" content="Isaiah Nyakundi, Data Engineer | Cloud Engineer | Analytics Engineer">
-<link rel="stylesheet" href="/css/style.css">
-<script type="application/ld+json">
-{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Making incremental loads safe to replay", "datePublished": "2026-11-07", "dateModified": "2026-11-22", "author": {"@type": "Person", "name": "Isaiah Nyakundi", "url": "https://viradidi.github.io/"}, "description": "A practical engineering guide to replay-safe incremental pipelines: composite cursors, write-before-checkpoint ordering, idempotent Delta merges, concurrency guards and reconciliation.", "mainEntityOfPage": "https://viradidi.github.io/post-safe-replays.html", "image": "https://viradidi.github.io/assets/og-image.png", "timeRequired": "PT9M"}
-</script>
+<link rel="stylesheet" href="/assets/css/theme.css">
+<link rel="stylesheet" href="/assets/css/main.css">
 </head>
 <body>
-<a class="skip" href="#main">Skip to content</a>
-<header class="site"><div class="wrap"><a class="brand" href="/">Isaiah Nyakundi</a><button type="button" class="nav-toggle" aria-expanded="false" aria-controls="site-nav">Menu</button><nav aria-label="Main" id="site-nav"><ul><li><a href="/">Home</a></li><li><a href="/about.html">About</a></li><li><a href="/projects/">Projects</a></li><li><a href="/blog.html" aria-current="page">Blog</a></li><li><a href="/cv.html">CV</a></li></ul></nav></div></header>
-<main id="main">
-<div class="wrap">
-<article class="post"><header class="post-header"><a class="post-back" href="/blog.html">&larr; Back to blog</a><h1>Making incremental loads safe to replay</h1><div class="post-meta"><time datetime="2026-11-07">7 November 2026</time><span>&middot;</span><span>9 min read</span><span>&middot;</span><span>Updated 22 November 2026</span></div><ul class="post-tags" aria-label="Topics"><li class="blog-tag">data-engineering</li><li class="blog-tag">incremental-loading</li><li class="blog-tag">idempotency</li><li class="blog-tag">watermarks</li><li class="blog-tag">delta-lake</li></ul></header>
-<div class="post-body"><p>An incremental load is not reliable because its first run completed. It is reliable when the same interval can be submitted again after an uncertain failure without losing records, duplicating business state or moving progress backwards.</p>
+<a href="#main-content" class="skip-to-content">Skip to content</a>
+<nav class="site-nav">
+  <div class="container">
+    <a class="site-title" href="/">Isaiah Nyakundi</a>
+    <ul class="nav-links">
+      <li><a href="/">Home</a></li>
+      <li><a href="/about.html">About</a></li>
+      <li><a href="/projects/">Projects</a></li>
+      <li><a href="/blog.html" class="active">Blog</a></li>
+      <li><a href="/cv.html">CV</a></li>
+    </ul>
+  </div>
+</nav>
+<main id="main-content" class="container has-page-hero">
+  <article class="post">
+    <header class="post-header"><a class="post-back" href="/blog.html">&larr; Back to blog</a><h1>Making incremental loads safe to replay</h1><div class="post-meta"><time datetime="2026-11-07">7 November 2026</time><span>&middot;</span><span>9 min read</span><span>&middot;</span><span>Updated 22 November 2026</span></div><ul class="post-tags" aria-label="Topics"><li class="blog-tag">data-engineering</li><li class="blog-tag">incremental-loading</li><li class="blog-tag">idempotency</li><li class="blog-tag">watermarks</li><li class="blog-tag">delta-lake</li></ul></header>
+    <div class="post-body">
+<p>An incremental load is not reliable because its first run completed. It is reliable when the same interval can be submitted again after an uncertain failure without losing records, duplicating business state or moving progress backwards.</p>
 <p>That means designing for retries from the beginning. The control table, source cursor, target write and orchestration sequence form one correctness protocol. Across NovaCart, HealthGrid and Uber Eats, I use the same principles but adapt the exact cursor and replay contract to the source type.</p>
 <nav class="post-toc" aria-label="On this page"><strong>On this page</strong><ol><li><a href="#failure">Start with the failure boundary</a></li><li><a href="#cursor">Define a deterministic extraction cursor</a></li><li><a href="#write">Make the write idempotent</a></li><li><a href="#checkpoint">Advance progress after the durable write</a></li><li><a href="#concurrency">Protect the checkpoint from overlapping runs</a></li><li><a href="#files">Treat files as versioned deliveries</a></li><li><a href="#tests">Test replay as a state transition</a></li><li><a href="#limits">What replay safety does not solve</a></li><li><a href="#references">References and further reading</a></li></ol></nav>
 <h2 id="failure">Start with the failure boundary</h2>
@@ -136,13 +133,40 @@ WHERE control_id = @control_id
 </ul>
 <p>NovaCart was successfully executed end to end in Azure Databricks on 5 November 2026; its original cloud workspace was later decommissioned to control costs. HealthGrid and Uber Eats were also successfully run in their intended Azure environments, with infrastructure later decommissioned. The examples use synthetic portfolio data and do not imply a continuously hosted production service or universal exactly-once guarantee.</p>
 <p><a href="https://github.com/viradidi/1NOVACART-CASE-STUDY">NovaCart source</a> · <a href="https://github.com/viradidi/healthgrid-data-platform">HealthGrid source</a> · <a href="https://github.com/viradidi/uber-eats-data-analytics-platform">Uber Eats source</a></p>
-<h2 id="references">References and further reading</h2><ol class="post-reference-list"><li><a href="https://github.com/viradidi/1NOVACART-CASE-STUDY/blob/main/novacart_transformations.py" target="_blank" rel="noopener noreferrer">NovaCart — timestamp and primary-key cursor implementation</a></li><li><a href="https://github.com/viradidi/1NOVACART-CASE-STUDY/blob/main/bronze_work.ipynb" target="_blank" rel="noopener noreferrer">NovaCart — Bronze ingestion notebook</a></li><li><a href="https://github.com/viradidi/healthgrid-data-platform/blob/main/docs/ADF_SOURCE_EXTRACTION_CONTRACT.md" target="_blank" rel="noopener noreferrer">HealthGrid — ADF source extraction contract</a></li><li><a href="https://github.com/viradidi/uber-eats-data-analytics-platform" target="_blank" rel="noopener noreferrer">Uber Eats — incremental loading and checkpoint contracts</a></li><li><a href="https://docs.databricks.com/aws/en/delta/merge" target="_blank" rel="noopener noreferrer">Databricks — Delta MERGE semantics</a></li><li><a href="https://learn.microsoft.com/en-us/azure/data-factory/tutorial-incremental-copy-portal" target="_blank" rel="noopener noreferrer">Microsoft Learn — incremental copy with Azure Data Factory</a></li></ol></div><nav class="post-nav" aria-label="More posts"><a class="post-nav-link post-nav-next" href="/post-healthgrid-version-guarded-merge.html"><span class="post-nav-label">Newer &rarr;</span><span class="post-nav-title">Why I merge on a key and guard it with a version</span></a></nav></article>
-</div>
+<h2 id="references">References and further reading</h2><ol class="post-reference-list"><li><a href="https://github.com/viradidi/1NOVACART-CASE-STUDY/blob/main/novacart_transformations.py" target="_blank" rel="noopener noreferrer">NovaCart — timestamp and primary-key cursor implementation</a></li><li><a href="https://github.com/viradidi/1NOVACART-CASE-STUDY/blob/main/bronze_work.ipynb" target="_blank" rel="noopener noreferrer">NovaCart — Bronze ingestion notebook</a></li><li><a href="https://github.com/viradidi/healthgrid-data-platform/blob/main/docs/ADF_SOURCE_EXTRACTION_CONTRACT.md" target="_blank" rel="noopener noreferrer">HealthGrid — ADF source extraction contract</a></li><li><a href="https://github.com/viradidi/uber-eats-data-analytics-platform" target="_blank" rel="noopener noreferrer">Uber Eats — incremental loading and checkpoint contracts</a></li><li><a href="https://docs.databricks.com/aws/en/delta/merge" target="_blank" rel="noopener noreferrer">Databricks — Delta MERGE semantics</a></li><li><a href="https://learn.microsoft.com/en-us/azure/data-factory/tutorial-incremental-copy-portal" target="_blank" rel="noopener noreferrer">Microsoft Learn — incremental copy with Azure Data Factory</a></li></ol>
+    </div>
+    <nav class="post-nav" aria-label="More posts"><a class="post-nav-link post-nav-next" href="/post-healthgrid-version-guarded-merge.html"><span class="post-nav-label">Newer &rarr;</span><span class="post-nav-title">Why I merge on a key and guard it with a version</span></a></nav>
+  </article>
 </main>
-<footer class="foot"><div class="wrap"><div class="cols"><div><b>Isaiah Nyakundi</b><p>Data Engineer</p></div>
-<nav aria-label="Footer"><div><h4>Site</h4><a href="/projects/">Projects</a><a href="/blog.html">Blog</a><a href="/about.html">About</a><a href="/cv.html">CV</a></div>
-<div><h4>Connect</h4><a href="https://github.com/viradidi" target="_blank" rel="noopener noreferrer">GitHub<span class="vh"> (opens in a new tab)</span></a><a href="https://www.linkedin.com/in/isaiah-nyakundi-2b58812b4" target="_blank" rel="noopener noreferrer">LinkedIn<span class="vh"> (opens in a new tab)</span></a><a href="mailto:isaiahnyakundi87@gmail.com">Email</a></div></nav></div>
-<p class="copy">&copy; 2026 Isaiah Nyakundi</p></div></footer>
-<script src="/js/main.js" defer></script>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <span class="footer-name">Isaiah Nyakundi</span>
+        <span class="footer-tagline">Data Engineer</span>
+      </div>
+      <nav class="footer-nav">
+        <div class="footer-nav-group">
+          <span class="footer-nav-label">Site</span>
+          <a href="/projects/">Projects</a>
+          <a href="/blog.html" class="active">Blog</a>
+          <a href="/about.html">About</a>
+          <a href="/cv.html">CV</a>
+        </div>
+        <div class="footer-nav-group">
+          <span class="footer-nav-label">Connect</span>
+          <a href="https://github.com/viradidi" target="_blank" rel="noopener">GitHub</a>
+          <a href="https://www.linkedin.com/in/isaiah-nyakundi-2b58812b4" target="_blank" rel="noopener">LinkedIn</a>
+          <a href="mailto:isaiahnyakundi87@gmail.com">Email</a>
+        </div>
+      </nav>
+    </div>
+    <div class="footer-bottom">
+      <p class="footer-copy">&copy; 2026 Isaiah Nyakundi</p>
+    </div>
+  </div>
+</footer>
+<script src="/assets/js/reveal.js" defer></script>
 </body>
 </html>

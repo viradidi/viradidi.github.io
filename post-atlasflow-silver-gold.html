@@ -4,37 +4,34 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light">
-<meta name="theme-color" content="#ffffff">
+<meta name="theme-color" content="#f3f1e9">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'">
 <title>Why Silver stays append-only while Gold rebuilds state | Isaiah Nyakundi</title>
 <meta name="description" content="A technical walkthrough of AtlasFlow’s PostgreSQL-to-Kafka CDC history, Flink state reconstruction, Iceberg tables, ordering risks and current-state serving model.">
-<link rel="canonical" href="https://viradidi.github.io/post-atlasflow-silver-gold.html">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%232b3a2f'/%3E%3Ctext x='16' y='22' font-size='15' font-family='Arial' font-weight='700' text-anchor='middle' fill='white'%3EIN%3C/text%3E%3C/svg%3E">
-<meta property="og:type" content="article">
-<meta property="og:site_name" content="Isaiah Nyakundi">
-<meta property="og:title" content="Why Silver stays append-only while Gold rebuilds state | Isaiah Nyakundi">
-<meta property="og:description" content="A technical walkthrough of AtlasFlow’s PostgreSQL-to-Kafka CDC history, Flink state reconstruction, Iceberg tables, ordering risks and current-state serving model.">
-<meta property="og:url" content="https://viradidi.github.io/post-atlasflow-silver-gold.html">
-<meta property="og:image" content="https://viradidi.github.io/assets/og-image.png">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Isaiah Nyakundi, Data Engineer | Cloud Engineer | Analytics Engineer">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://viradidi.github.io/assets/og-image.png">
-<meta name="twitter:image:alt" content="Isaiah Nyakundi, Data Engineer | Cloud Engineer | Analytics Engineer">
-<link rel="stylesheet" href="/css/style.css">
-<script type="application/ld+json">
-{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Why Silver stays append-only while Gold rebuilds state", "datePublished": "2026-11-12", "dateModified": "2026-11-22", "author": {"@type": "Person", "name": "Isaiah Nyakundi", "url": "https://viradidi.github.io/"}, "description": "A technical walkthrough of AtlasFlow’s PostgreSQL-to-Kafka CDC history, Flink state reconstruction, Iceberg tables, ordering risks and current-state serving model.", "mainEntityOfPage": "https://viradidi.github.io/post-atlasflow-silver-gold.html", "image": "https://viradidi.github.io/assets/og-image.png", "timeRequired": "PT8M"}
-</script>
+<link rel="stylesheet" href="/assets/css/theme.css">
+<link rel="stylesheet" href="/assets/css/main.css">
 </head>
 <body>
-<a class="skip" href="#main">Skip to content</a>
-<header class="site"><div class="wrap"><a class="brand" href="/">Isaiah Nyakundi</a><button type="button" class="nav-toggle" aria-expanded="false" aria-controls="site-nav">Menu</button><nav aria-label="Main" id="site-nav"><ul><li><a href="/">Home</a></li><li><a href="/about.html">About</a></li><li><a href="/projects/">Projects</a></li><li><a href="/blog.html" aria-current="page">Blog</a></li><li><a href="/cv.html">CV</a></li></ul></nav></div></header>
-<main id="main">
-<div class="wrap">
-<article class="post"><header class="post-header"><a class="post-back" href="/blog.html">&larr; Back to blog</a><h1>Why Silver stays append-only while Gold rebuilds state</h1><div class="post-meta"><time datetime="2026-11-12">12 November 2026</time><span>&middot;</span><span>8 min read</span><span>&middot;</span><span>Updated 22 November 2026</span></div><ul class="post-tags" aria-label="Topics"><li class="blog-tag">streaming</li><li class="blog-tag">cdc</li><li class="blog-tag">flink</li><li class="blog-tag">iceberg</li></ul></header>
-<div class="post-body"><p>In a change-data-capture pipeline, there are two different questions hiding inside the phrase <em>current data</em>: what changes did the source emit, and what is the latest valid state of each business entity? Keeping those questions separate makes replay, investigation and downstream modelling easier. In AtlasFlow, Silver records the sequence of changes; Gold turns that sequence into a shipment-level operational view.</p>
+<a href="#main-content" class="skip-to-content">Skip to content</a>
+<nav class="site-nav">
+  <div class="container">
+    <a class="site-title" href="/">Isaiah Nyakundi</a>
+    <ul class="nav-links">
+      <li><a href="/">Home</a></li>
+      <li><a href="/about.html">About</a></li>
+      <li><a href="/projects/">Projects</a></li>
+      <li><a href="/blog.html" class="active">Blog</a></li>
+      <li><a href="/cv.html">CV</a></li>
+    </ul>
+  </div>
+</nav>
+<main id="main-content" class="container has-page-hero">
+  <article class="post">
+    <header class="post-header"><a class="post-back" href="/blog.html">&larr; Back to blog</a><h1>Why Silver stays append-only while Gold rebuilds state</h1><div class="post-meta"><time datetime="2026-11-12">12 November 2026</time><span>&middot;</span><span>8 min read</span><span>&middot;</span><span>Updated 22 November 2026</span></div><ul class="post-tags" aria-label="Topics"><li class="blog-tag">streaming</li><li class="blog-tag">cdc</li><li class="blog-tag">flink</li><li class="blog-tag">iceberg</li></ul></header>
+    <div class="post-body">
+<p>In a change-data-capture pipeline, there are two different questions hiding inside the phrase <em>current data</em>: what changes did the source emit, and what is the latest valid state of each business entity? Keeping those questions separate makes replay, investigation and downstream modelling easier. In AtlasFlow, Silver records the sequence of changes; Gold turns that sequence into a shipment-level operational view.</p>
 <p>This is not just a naming convention for medallion layers. It determines what gets retained, which layer owns state reconstruction, and what has to be true about event ordering before a “latest row” query is safe.</p>
 <nav class="post-toc" aria-label="On this page"><strong>On this page</strong><ol><li><a href="#flow">The pipeline and its contracts</a></li><li><a href="#silver-history">Why Silver is append-only</a></li><li><a href="#gold-state">How Gold reconstructs state</a></li><li><a href="#ordering">Ordering, deletes and event time</a></li><li><a href="#recovery">Checkpoints and recovery</a></li><li><a href="#tradeoffs">Trade-offs and hardening</a></li><li><a href="#takeaways">When to use this pattern</a></li><li><a href="#references">References and further reading</a></li></ol></nav>
 <h2 id="flow">The pipeline and its contracts</h2>
@@ -107,13 +104,40 @@ WHERE row_rank = 1
 <p>It is not free. It moves correctness questions into the state reconstruction layer: key identity, source ordering, delete semantics, state retention, checkpoint recovery and reconciliation. Those are explicit engineering contracts, not details a medallion diagram can solve on its own.</p>
 <aside class="post-callout post-callout--scope"><strong>Implementation scope</strong><p>AtlasFlow is a successfully executed local Docker Compose engineering demonstration using synthetic logistics data. Its repository documents PostgreSQL → Debezium → Kafka → Flink → Iceberg → Trino/Superset. It is not a continuously hosted production service, and this article makes no throughput, latency or availability claims.</p></aside>
 <p><a href="https://github.com/viradidi/AtlasFlow">Explore the AtlasFlow repository</a> · <a href="https://github.com/viradidi/AtlasFlow/blob/main/sql/silver/01_cdc_to_silver.sql.template">Silver Flink SQL</a> · <a href="https://github.com/viradidi/AtlasFlow/blob/main/sql/gold/stream_shipment_control_tower.sql.template">Gold Flink SQL</a></p>
-<h2 id="references">References and further reading</h2><ol class="post-reference-list"><li><a href="https://nightlies.apache.org/flink/flink-docs-stable/docs/dev/table/concepts/dynamic_tables/" target="_blank" rel="noopener noreferrer">Apache Flink — Dynamic Tables</a></li><li><a href="https://nightlies.apache.org/flink/flink-docs-stable/docs/learn-flink/fault_tolerance/" target="_blank" rel="noopener noreferrer">Apache Flink — Fault tolerance and end-to-end exactly-once requirements</a></li><li><a href="https://iceberg.apache.org/docs/latest/flink-queries/" target="_blank" rel="noopener noreferrer">Apache Iceberg — Flink queries and streaming reads</a></li><li><a href="https://github.com/viradidi/AtlasFlow" target="_blank" rel="noopener noreferrer">AtlasFlow — source repository</a></li></ol></div><nav class="post-nav" aria-label="More posts"><a class="post-nav-link" href="/post-healthgrid-version-guarded-merge.html"><span class="post-nav-label">&larr; Older</span><span class="post-nav-title">Why I merge on a key and guard it with a version</span></a></nav></article>
-</div>
+<h2 id="references">References and further reading</h2><ol class="post-reference-list"><li><a href="https://nightlies.apache.org/flink/flink-docs-stable/docs/dev/table/concepts/dynamic_tables/" target="_blank" rel="noopener noreferrer">Apache Flink — Dynamic Tables</a></li><li><a href="https://nightlies.apache.org/flink/flink-docs-stable/docs/learn-flink/fault_tolerance/" target="_blank" rel="noopener noreferrer">Apache Flink — Fault tolerance and end-to-end exactly-once requirements</a></li><li><a href="https://iceberg.apache.org/docs/latest/flink-queries/" target="_blank" rel="noopener noreferrer">Apache Iceberg — Flink queries and streaming reads</a></li><li><a href="https://github.com/viradidi/AtlasFlow" target="_blank" rel="noopener noreferrer">AtlasFlow — source repository</a></li></ol>
+    </div>
+    <nav class="post-nav" aria-label="More posts"><a class="post-nav-link" href="/post-healthgrid-version-guarded-merge.html"><span class="post-nav-label">&larr; Older</span><span class="post-nav-title">Why I merge on a key and guard it with a version</span></a></nav>
+  </article>
 </main>
-<footer class="foot"><div class="wrap"><div class="cols"><div><b>Isaiah Nyakundi</b><p>Data Engineer</p></div>
-<nav aria-label="Footer"><div><h4>Site</h4><a href="/projects/">Projects</a><a href="/blog.html">Blog</a><a href="/about.html">About</a><a href="/cv.html">CV</a></div>
-<div><h4>Connect</h4><a href="https://github.com/viradidi" target="_blank" rel="noopener noreferrer">GitHub<span class="vh"> (opens in a new tab)</span></a><a href="https://www.linkedin.com/in/isaiah-nyakundi-2b58812b4" target="_blank" rel="noopener noreferrer">LinkedIn<span class="vh"> (opens in a new tab)</span></a><a href="mailto:isaiahnyakundi87@gmail.com">Email</a></div></nav></div>
-<p class="copy">&copy; 2026 Isaiah Nyakundi</p></div></footer>
-<script src="/js/main.js" defer></script>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <span class="footer-name">Isaiah Nyakundi</span>
+        <span class="footer-tagline">Data Engineer</span>
+      </div>
+      <nav class="footer-nav">
+        <div class="footer-nav-group">
+          <span class="footer-nav-label">Site</span>
+          <a href="/projects/">Projects</a>
+          <a href="/blog.html" class="active">Blog</a>
+          <a href="/about.html">About</a>
+          <a href="/cv.html">CV</a>
+        </div>
+        <div class="footer-nav-group">
+          <span class="footer-nav-label">Connect</span>
+          <a href="https://github.com/viradidi" target="_blank" rel="noopener">GitHub</a>
+          <a href="https://www.linkedin.com/in/isaiah-nyakundi-2b58812b4" target="_blank" rel="noopener">LinkedIn</a>
+          <a href="mailto:isaiahnyakundi87@gmail.com">Email</a>
+        </div>
+      </nav>
+    </div>
+    <div class="footer-bottom">
+      <p class="footer-copy">&copy; 2026 Isaiah Nyakundi</p>
+    </div>
+  </div>
+</footer>
+<script src="/assets/js/reveal.js" defer></script>
 </body>
 </html>
